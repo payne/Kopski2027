@@ -49,3 +49,29 @@ parts manifest. Log all interactions in claude-log.md.
 - Request: rename the three PDFs by adding part1/2/3 to the file names.
 - `git mv` to `Part1_Page29_…-1996-09.pdf`, `Part2_Page55_…-1996-10.pdf`, `Part3_Page50_…-1996-11.pdf`.
 - Updated the file names in `README.md` and `BUILD_PLAN.md`. Not committed.
+
+---
+
+## 2026-12-12: Jameco parts list and missing-parts list
+
+**Request:** Build `jameco_parts.md` (parts for this project that can be bought from Jameco) and `missing_parts.md`
+(parts that can't).
+
+**What Claude did:**
+- Searched jameco.com's own product search in Chrome for every item in `PARTS_MANIFEST.md` (about 90 searches).
+  Scripted requests to Jameco are blocked, so the browser was the only way in.
+- Wrote `jameco_parts.md`: Jameco part numbers, descriptions, prices and stock on 2026-12-12, grouped by type,
+  with per-builder quantities and which board each part goes on. Wrote `missing_parts.md` with other sources.
+- Linked both files from `README.md`.
+
+**Key findings:**
+- Jameco has the **SA602AN** (#1367795, $4.75), so the RF module's mixers are covered. It has no SA612 or NE612.
+- Jameco still sells the original **74C04** and **MM74C14N**, as well as CD4069UBE and CD40106BE.
+- **Not at Jameco:** the MV209 varactor; the 1% metal-film resistors (60.4, 249 and 49.9 Ω); ferrite beads (only
+  2,500+ minimums); 4 pF and 7 pF capacitors; the 3P3T slide switch; double-sided copper-clad board; a cabinet of
+  the right size; 6-32 × 2" screws; star washers; hobby and craft items.
+- **Substitutes that need Ray's OK:** 3.5–13 pF trimmer caps in place of 2.5–7.5 pF; film capacitors in place of
+  the non-polarized electrolytics; BusBoard perfboard (a different strip pattern, so the layouts need redrawing).
+- **Low stock for a 6-person group buy:** 20 kΩ trimmer #254002 (15 left), 10 MHz oscillator #27887 (32 left).
+
+**Open items:** check that the resistor kit includes 1.3 kΩ and 5.1 kΩ; confirm the substitutes with Ray. Not committed.

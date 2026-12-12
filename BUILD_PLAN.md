@@ -9,9 +9,9 @@ The design ran in *Electronics Now* in three parts. All three issues are free on
 
 | Part | Issue | What it covers | PDF |
 |---|---|---|---|
-| 1 | Sept 1996, p. 29 (PDF page 29 of `Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`) | How it works, block diagram, **all schematics and parts lists** | https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-09.pdf |
-| 2 | Oct 1996, p. 55 (**PDF page 49** of `Page55_Kopski_Spectrum_Analyzer_EN-1996-10.pdf`) | Building and bench-testing each board | https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-10.pdf |
-| 3 | Nov 1996, p. 50 (PDF page 44 of `Page50_Kopski_Spectrum_Analyzer_EN-1996-11.pdf`) | Testing the boards together, the cabinet, final alignment, how to use it | https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-11.pdf |
+| 1 | Sept 1996, p. 29 (PDF page 29 of `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`) | How it works, block diagram, **all schematics and parts lists** | https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-09.pdf |
+| 2 | Oct 1996, p. 55 (**PDF page 49** of `Part2_Page55_Kopski_Spectrum_Analyzer_EN-1996-10.pdf`) | Building and bench-testing each board | https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-10.pdf |
+| 3 | Nov 1996, p. 50 (PDF page 44 of `Part3_Page50_Kopski_Spectrum_Analyzer_EN-1996-11.pdf`) | Testing the boards together, the cabinet, final alignment, how to use it | https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-11.pdf |
 
 > **You need Part 1.** The October article tells you how to *build* each board, but the schematics
 > and parts lists are in September. All three issues are in this folder.

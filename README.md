@@ -43,5 +43,5 @@ Full-issue PDF archives of these magazines are hosted online by World Radio Hist
 
 * [BUILD_PLAN.md](BUILD_PLAN.md): 12-meeting step-by-step plan, with notes on Ray's build order
 * [PARTS_MANIFEST.md](PARTS_MANIFEST.md): per-board parts lists and modern substitutes
-* Article PDFs (full magazine issues): Part 1 `Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`, Part 2 `Page55_Kopski_Spectrum_Analyzer_EN-1996-10.pdf`, Part 3 `Page50_Kopski_Spectrum_Analyzer_EN-1996-11.pdf`
+* Article PDFs (full magazine issues): Part 1 `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`, Part 2 `Part2_Page55_Kopski_Spectrum_Analyzer_EN-1996-10.pdf`, Part 3 `Part3_Page50_Kopski_Spectrum_Analyzer_EN-1996-11.pdf`
 * [claude-log.md](claude-log.md): log of Claude interactions

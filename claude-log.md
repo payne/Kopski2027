@@ -44,3 +44,8 @@ parts manifest. Log all interactions in claude-log.md.
 - Corrected Part 3's starting page in `BUILD_PLAN.md` from p. 44 to magazine p. 50 (p. 44 is the PDF page).
 - Pointed `BUILD_PLAN.md` and `README.md` at the local files.
 - Not committed (each file is ~14 MB).
+
+## 2026-12-12 — Rename PDFs with part numbers
+- Request: rename the three PDFs by adding part1/2/3 to the file names.
+- `git mv` to `Part1_Page29_…-1996-09.pdf`, `Part2_Page55_…-1996-10.pdf`, `Part3_Page50_…-1996-11.pdf`.
+- Updated the file names in `README.md` and `BUILD_PLAN.md`. Not committed.

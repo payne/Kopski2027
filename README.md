@@ -18,15 +18,24 @@ During the [12/12/2026 HBQRP meeting](https://groups.io/g/hbqrp/topic/event_hbqr
 ## [AI Summary from Google](https://share.google/aimode/1KZarcbkZ9bKtc16g)
 
 The 100 MHz Hobby Spectrum Analyzer designed by Bob Kopski (K3NHI) was published as a three-part construction series in Electronics Now magazine from September to November 1996. [1] (https://randysbench.wordpress.com/2014/10/26/100mhz-hobby-spectrum-analyzer/)
-Full-issue PDF archives of these magazines are hosted online by World Radio History: [1] (https://device.report/midwest-control/ctg-125), [2] (https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-10.pdf)
-• Part 1 (September 1996). Covers the theory of operation, block diagram, and initial circuit design in the September 1996 Issue PDF.
-• Part 2 (October 1996). Covers the main construction, schematics, and circuit board layouts (starting on page 55) in the October 1996 Issue PDF.
-• Part 3 (November 1996). Covers final assembly, calibration, and testing (starting on page 50) in the November 1996 Issue PDF. [1] (https://device.report/m/556238bf1f16efdb79c7f235fc54cc8888085c3d003f9de1036d5aa864497609), [2] (https://manuals.plus/m/d6e0cfb77fe9b0eab536e610c40e8d63e79728fac36048e8c0b40f91b55de62e), [3] (https://device.report/midwest-control/ctg-125), [4] (https://randysbench.wordpress.com/2014/10/26/100mhz-hobby-spectrum-analyzer/), [5] (https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-10.pdf)
 
-Additional Build Notes
+Full-issue PDF archives of these magazines are hosted online by World Radio History: 
+ * [1] (https://device.report/midwest-control/ctg-125), 
+ * [2] (https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-10.pdf)
+ *  Part 1 (September 1996). Covers the theory of operation, block diagram, and initial circuit design in the September 1996 Issue PDF.
+    * [1] (https://device.report/m/556238bf1f16efdb79c7f235fc54cc8888085c3d003f9de1036d5aa864497609), 
+ *  Part 2 (October 1996). Covers the main construction, schematics, and circuit board layouts (starting on page 55) in the October 1996 Issue PDF.
+    * [2] (https://manuals.plus/m/d6e0cfb77fe9b0eab536e610c40e8d63e79728fac36048e8c0b40f91b55de62e), 
+ *  Part 3 (November 1996). Covers final assembly, calibration, and testing (starting on page 50) in the November 1996 Issue PDF. 
+    * [3] (https://device.report/midwest-control/ctg-125), 
+    * [4] (https://randysbench.wordpress.com/2014/10/26/100mhz-hobby-spectrum-analyzer/), 
+    * [5] (https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-10.pdf)
 
-• Project Overview. The design uses a swept-tuned superheterodyne architecture paired with an external oscilloscope (operating in X-Y mode) to display signals up to 100 MHz for under $100 in parts.
-• Builder Logs. For step-by-step photos, PCB assembly tips, and tracking generator add-ons from someone who built the unit, check out the Randy's Bench Build Log. [1] (https://device.report/m/556238bf1f16efdb79c7f235fc54cc8888085c3d003f9de1036d5aa864497609), [2] (https://randysbench.wordpress.com/2020/07/10/mc3356-spectrum-analyser-project-addons/), [3] (https://randysbench.wordpress.com/2014/10/26/100mhz-hobby-spectrum-analyzer/)
-Are you planning to build this unit or troubleshoot an existing one? If you let me know which stage you're working on (or if you need help sourcing modern equivalents for obsolete ICs), I can help track down specific details.
+### Additional Build Notes
 
+* Project Overview. The design uses a swept-tuned superheterodyne architecture paired with an external oscilloscope (operating in X-Y mode) to display signals up to 100 MHz for under $100 in parts.
+* Builder Logs. For step-by-step photos, PCB assembly tips, and tracking generator add-ons from someone who built the unit, check out the Randy's Bench Build Log. 
+  * [1] (https://device.report/m/556238bf1f16efdb79c7f235fc54cc8888085c3d003f9de1036d5aa864497609), 
+  * [2] (https://randysbench.wordpress.com/2020/07/10/mc3356-spectrum-analyser-project-addons/), 
+  * [3] (https://randysbench.wordpress.com/2014/10/26/100mhz-hobby-spectrum-analyzer/)
 

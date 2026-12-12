@@ -39,3 +39,9 @@ Full-issue PDF archives of these magazines are hosted online by World Radio Hist
   * [2] (https://randysbench.wordpress.com/2020/07/10/mc3356-spectrum-analyser-project-addons/), 
   * [3] (https://randysbench.wordpress.com/2014/10/26/100mhz-hobby-spectrum-analyzer/)
 
+## Build plan
+
+* [BUILD_PLAN.md](BUILD_PLAN.md): 12-meeting step-by-step plan, with notes on Ray's build order
+* [PARTS_MANIFEST.md](PARTS_MANIFEST.md): per-board parts lists and modern substitutes
+* Article PDFs (full magazine issues): Part 1 `Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`, Part 2 `Page55_Kopski_Spectrum_Analyzer_EN-1996-10.pdf`, Part 3 `Page50_Kopski_Spectrum_Analyzer_EN-1996-11.pdf`
+* [claude-log.md](claude-log.md): log of Claude interactions

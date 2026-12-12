@@ -1,0 +1,46 @@
+# Claude interaction log
+
+Log of interactions with Claude Code for this project (kept at the user's request: "Log all interactions now and in the future in claude-log.md").
+
+---
+
+## 2026-12-12: Build order check, step-by-step plan, parts manifest
+
+**Request:** I'm new to electronics and joined HBQRP's 12-month build of Bob Kopski's Hobby Spectrum Analyzer.
+Ray wants to go in this order: DC power → sweep generator → RF using an NE602 DIP → RF amplifier. Does that order make sense
+(my notes may be bad)? Build a step-by-step plan with references to *The Art of Electronics* and/or free URLs, plus a
+parts manifest. Log all interactions in claude-log.md.
+
+**What Claude did:**
+- Read the Oct 1996 article (PDF page 49 = magazine p. 55, Part 2: construction and board tests) in
+  `Page55_Kopski_Spectrum_Analyzer_EN-1996-10.pdf`.
+- Downloaded Part 1 (Sept 1996: schematics and parts lists) and Part 3 (Nov 1996: cabinet and alignment) from
+  worldradiohistory.com into a temporary folder (not committed) and read the parts lists from the page scans.
+- Wrote `BUILD_PLAN.md` (answer on the build order, tools, reading list, a 12-meeting step-by-step plan) and
+  `PARTS_MANIFEST.md` (per-board parts lists, modern substitutes for obsolete parts, group-buy spares).
+
+**Key findings:**
+- Ray's order is sound and matches the article's approach (each board is built and bench-tested on its own). DC power first is right.
+- The notes appear to be **missing the log amplifier board** (one of the four boards). Ray's "RF amplifier" probably
+  means the preamplifier and/or the log amp, which actually amplify the low-frequency beat after the 2nd mixer. Ask Ray.
+- The RF module uses **two** NE602s. "Janeco" is probably **Jameco**. Modern equivalents: SA602AN / SA612AN.
+- Use CD4069**UB** (unbuffered), not 74HC04, for the 74C04 sockets.
+- Test equipment needed: DMM, adjustable bench supply with current meter, oscilloscope with external trigger,
+  ~10 kHz audio generator, and a 145 MHz source (a 2 m HT works) for alignment.
+
+**Open items:** confirm the step-4 meaning with Ray; verify every manifest value against the Sept 1996 scan before ordering.
+
+---
+
+## 2026-12-12: Add the downloaded PDFs to the repo
+
+**Request:** Add the PDF files you downloaded to the repo.
+
+**What Claude did:**
+- Copied the Sept and Nov 1996 *Electronics Now* issues (downloaded earlier from worldradiohistory.com) into the repo.
+  They are named like the existing October file, after the magazine page where the article starts:
+  - `Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`: Part 1, magazine p. 29 = PDF p. 29 (schematics, parts lists)
+  - `Page50_Kopski_Spectrum_Analyzer_EN-1996-11.pdf`: Part 3, magazine p. 50 = PDF p. 44 (cabinet, alignment)
+- Corrected Part 3's starting page in `BUILD_PLAN.md` from p. 44 to magazine p. 50 (p. 44 is the PDF page).
+- Pointed `BUILD_PLAN.md` and `README.md` at the local files.
+- Not committed (each file is ~14 MB).

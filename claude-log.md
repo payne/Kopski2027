@@ -154,3 +154,20 @@ schematic.svg and embed it in the quest's readme above the ascii art. Also do th
   from a script.
 
 Committed and pushed to origin/main at the user's request ("yes and push").
+
+---
+
+## 2026-12-12: Schematics readable in GitHub dark mode
+
+**Request:** The Quest 4 circuit diagram is hard to read on GitHub in dark mode; can it work in both modes?
+
+**Cause:** the schemdraw SVGs had a transparent background, so their black lines sat directly on GitHub's dark
+background. (The breadboard drawings already had a white background.)
+
+**Fix:** every `schematic.py` now sets `schemdraw.config(bgcolor='white')`, and `tools/make_side_quest_figures.py`
+adds a solid white rectangle behind each schematic (some viewers ignore the CSS background). All schematics were
+regenerated. Checked by rendering Quest 4 on GitHub's dark colour (#0d1117).
+
+**Follow-up:** the user asked for similar changes in all side quests, then commit and push. A check found every image
+in the side quests already has a solid white background (14 schematics fixed above; 13 breadboard drawings were already
+white; quests 3, 12, 14 have no images), so nothing more was needed. Committed and pushed to origin/main.

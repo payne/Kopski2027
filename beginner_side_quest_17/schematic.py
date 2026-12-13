@@ -6,6 +6,7 @@ import schemdraw.elements as elm
 from sa602 import sa602
 
 schemdraw.use('svg')
+schemdraw.config(bgcolor='white')  # readable in GitHub dark mode too
 with schemdraw.Drawing(file='schematic.svg', show=False) as d:
     d.config(fontsize=12)
     u = d.add(sa602(bottom=('3', '6', '7')).at((14, 0)))

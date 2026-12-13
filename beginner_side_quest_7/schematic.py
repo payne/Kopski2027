@@ -3,6 +3,7 @@ import schemdraw
 import schemdraw.elements as elm
 
 schemdraw.use('svg')
+schemdraw.config(bgcolor='white')  # readable in GitHub dark mode too
 with schemdraw.Drawing(file='schematic.svg', show=False) as d:
     d.config(fontsize=12)
     top, gy = 10, 0.4

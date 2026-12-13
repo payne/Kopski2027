@@ -27,6 +27,19 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 
+
+def add_white_background(svg_path):
+    """Put a solid white rectangle behind a schemdraw SVG, so its black lines stay visible on dark backgrounds
+    (e.g. GitHub in dark mode). A CSS background-color alone isn't honored by every viewer."""
+    s = svg_path.read_text()
+    if 'id="bg"' in s:
+        return
+    m = re.search(r'viewBox="([-\d.e]+) ([-\d.e]+) ([-\d.e]+) ([-\d.e]+)"', s)
+    x, y, w, h = m.groups()
+    i = s.index(">", s.index("<svg")) + 1
+    rect = f'<rect id="bg" x="{x}" y="{y}" width="{w}" height="{h}" fill="white"/>'
+    svg_path.write_text(s[:i] + rect + s[i:])
+
 def replace_block(readme: Path, name: str, body: str) -> None:
     text = readme.read_text()
     pat = re.compile(rf"(<!-- BEGIN generated:{name} -->\n).*?(<!-- END generated:{name} -->)", re.S)
@@ -45,6 +58,7 @@ def main() -> None:
         try:
             if (q / "schematic.py").exists():
                 runpy.run_path("schematic.py", run_name="__main__")
+                add_white_background(q / "schematic.svg")
                 print(f"{q.name}: schematic.svg")
             if (q / "breadboard.py").exists():
                 ns = runpy.run_path("breadboard.py")

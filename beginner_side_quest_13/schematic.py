@@ -4,6 +4,7 @@ import schemdraw.elements as elm
 import schemdraw.logic as logic
 
 schemdraw.use('svg')
+schemdraw.config(bgcolor='white')  # readable in GitHub dark mode too
 with schemdraw.Drawing(file='schematic.svg', show=False) as d:
     d.config(fontsize=12)
     g1 = d.add(logic.Not().right().at((3, 4)).anchor('in1').label('pin 1 → 2', loc='bottom', fontsize=10))

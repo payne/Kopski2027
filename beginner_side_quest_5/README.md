@@ -36,6 +36,10 @@ RC (or LC) time constant, and you'll need to read capacitor markings like "102" 
 
 ## Circuit
 
+![Schematic for Quest 5: Capacitors and RC timing](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
   +5 V ──o  o──── 100 kΩ ────┬──── (meter + probe here)
      jumper "switch"         │ +
@@ -43,6 +47,39 @@ RC (or LC) time constant, and you'll need to read capacitor markings like "102" 
                              │
   0 V ───────────────────────┴──── (meter − probe here)
 ```
+
+## Simulate it
+
+<!-- BEGIN generated:falstad -->
+**[▶ Open this circuit in the Falstad simulator](https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%200.005%2010.2%2050%205%2050%205e-11%0Av%2032%20192%2032%2064%200%200%2040%205%200%200%200.5%0Aw%2032%2064%2096%2064%200%0As%2096%2064%20160%2064%200%201%20false%0Ar%20160%2064%20256%2064%200%20100000%0Ac%20256%2064%20256%20192%200%200.0001%200%200.001%0Aw%20256%20192%2032%20192%200%0A)** (runs in your web browser, nothing to install).
+
+Click the switch to start charging, and hover over the capacitor to watch its voltage climb: 63% of 5 V (3.2 V) after one time constant, 10 seconds. To graph it, right-click the capacitor and choose **View in New Scope**.
+
+If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, choose **File → Import From Text**, and paste the contents of [falstad.txt](falstad.txt).
+<!-- END generated:falstad -->
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 5: RC charging (100 kΩ, 100 µF)](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| SW | jumper (the switch) | lead 1 → T+4, lead 2 → a4 |
+| R | 100 kΩ | lead 1 → b4, lead 2 → b9 |
+| C | 100 µF | + lead → c9, − lead → c12 |
+| wire | black jumper | a12 ↔ T-12 |
+| SUP+ | +5 V from Quest 4 | T+1 |
+| SUP- | 0 V | T-1 |
+| METER+ | meter + (red probe) | e9 |
+| METER- | meter − (black probe) | T-15 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

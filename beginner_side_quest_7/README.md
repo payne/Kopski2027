@@ -29,6 +29,10 @@ time constant.
 
 The circuit is two copies of one "half", cross-connected. Here is one half:
 
+![Schematic for Quest 7: Blinky, the two-transistor astable multivibrator](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
   +5 V ── 330 Ω ── LED1 ──┬── Q1 collector            +5 V ── 47 kΩ (R2) ──┬── Q2 base
         (long lead to R)  │                                                │
@@ -59,6 +63,47 @@ happens the other way round. Each half-cycle lasts about 0.69 × R × C = 0.69 �
 **Why 5 V and not 12 V?** When a collector drops, the other transistor's base is pulled almost a full supply voltage
 below 0 V. The 2N3904's base–emitter junction is only rated for 6 V in reverse. At 12 V it would break down
 (it usually still works, but it slowly degrades the transistor and changes the timing). AoE discusses this.
+
+## Simulate it
+
+<!-- BEGIN generated:falstad -->
+**[▶ Open this circuit in the Falstad simulator](https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%200.0001%2010.2%2050%205%2050%205e-11%0At%2096%20192%20144%20192%200%201%200%200%20200%20default%0At%20384%20192%20336%20192%200%201%200%200%20200%20default%0Ag%20144%20208%20144%20224%200%200%0Ag%20336%20208%20336%20224%200%200%0AR%20144%2032%20144%2016%200%200%2040%205%200%200%200.5%0Ar%20144%2032%20144%20112%200%20330%0A162%20144%20112%20144%20176%202%20default-led%201%200%200%200.01%0AR%20336%2032%20336%2016%200%200%2040%205%200%200%200.5%0Ar%20336%2032%20336%20112%200%20330%0A162%20336%20112%20336%20176%202%20default-led%201%200%200%200.01%0AR%2064%2032%2064%2016%200%200%2040%205%200%200%200.5%0Ar%2064%2032%2064%20192%200%2047000%0Aw%2064%20192%2096%20192%200%0AR%20416%2032%20416%2016%200%200%2040%205%200%200%200.5%0Ar%20416%2032%20416%20192%200%2047000%0Aw%20416%20192%20384%20192%200%0Aw%20144%20176%20192%20176%200%0Aw%20192%20176%20192%20256%200%0Ac%20192%20256%20288%20256%200%201e-05%201%200.001%0Aw%20288%20256%20384%20256%200%0Aw%20384%20256%20384%20192%200%0Aw%20336%20176%20256%20176%200%0Aw%20256%20176%20256%20320%200%0Ac%20256%20320%20160%20320%200%201e-05%200%200.001%0Aw%20160%20320%2064%20320%200%0Aw%2064%20320%2064%20192%200%0A)** (runs in your web browser, nothing to install).
+
+The LEDs take turns, about 0.3 s each. Hover over a transistor's base during the 'off' half: it goes several volts **below** 0 V. That's why the quest runs at 5 V, not 12 V.
+
+If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, choose **File → Import From Text**, and paste the contents of [falstad.txt](falstad.txt).
+<!-- END generated:falstad -->
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 7: two-transistor blinker](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| Q1 | 2N3904 | E → f5, B → f6, C → f7 |
+| Q2 | 2N3904 | E → f14, B → f15, C → f16 |
+| C1 | 10 µF | + lead → g7, − lead → g15 |
+| C2 | 10 µF | + lead → h16, − lead → h6 |
+| R3 | 47 kΩ | lead 1 → i6, lead 2 → i3 |
+| R2 | 47 kΩ | lead 1 → i15, lead 2 → i12 |
+| LED1 | red LED | anode (+; on an LED, the long lead) → i9, cathode (−, band/flat side) → i7 |
+| R1 | 330 Ω | lead 1 → B+9, lead 2 → j9 |
+| LED2 | red LED | anode (+; on an LED, the long lead) → i18, cathode (−, band/flat side) → i16 |
+| R4 | 330 Ω | lead 1 → B+18, lead 2 → j18 |
+| wire | black jumper | j5 ↔ B-5 |
+| wire | black jumper | j14 ↔ B-14 |
+| wire | red jumper | j3 ↔ B+3 |
+| wire | red jumper | j12 ↔ B+12 |
+| SUP+ | +5 V from Quest 4 | B+1 |
+| SUP- | 0 V | B-1 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

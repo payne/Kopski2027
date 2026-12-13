@@ -40,6 +40,10 @@ you **see** signals on a screen. An SDR waterfall is a cousin of the spectrum an
 
 ## Circuit
 
+![Schematic for Quest 13: Crystal oscillator (CD4069UB + 3.58 MHz crystal), and seeing RF](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
              ┌─────────── 1 MΩ ───────────┐
              │                            │
@@ -57,6 +61,39 @@ you **see** signals on a screen. An SDR waterfall is a cousin of the spectrum an
 
 In words: the 1 MΩ goes from pin 1 to pin 2. The crystal goes from pin 1 to the far end of the 2.2 kΩ (whose other end
 is pin 2). Each end of the crystal has a 22 pF capacitor to 0 V.
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 13: CD4069UB 3.58 MHz crystal oscillator](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| U1 | CD4069UB | pin 1 at f10, notch to the left (pins 8–14 along row e) |
+| CB | 0.1 µF | lead 1 → T+9, lead 2 → T-9 |
+| R1 | 1 MΩ | lead 1 → i10, lead 2 → g11 |
+| XTAL | 3.579545 MHz crystal | lead 1 → g10, lead 2 → g6 |
+| R2 | 2.2 kΩ | lead 1 → h11, lead 2 → h6 |
+| CA | 22 pF | lead 1 → j10, lead 2 → B-10 |
+| CC | 22 pF | lead 1 → j6, lead 2 → B-6 |
+| wire | black jumper | T-24 ↔ B-24 |
+| wire | red jumper | a10 ↔ T+10 |
+| wire | black jumper | j16 ↔ B-16 |
+| wire | black jumper | a11 ↔ T-11 |
+| wire | black jumper | a13 ↔ T-13 |
+| wire | black jumper | a15 ↔ T-15 |
+| wire | black jumper | j14 ↔ B-14 |
+| wire | green jumper | j11 ↔ j12 |
+| SUP+ | +5 V (or +12 V) | T+1 |
+| SUP- | 0 V | B-1 |
+| ANT | pin 4: 10 cm wire antenna | g13 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

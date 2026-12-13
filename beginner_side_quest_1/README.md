@@ -38,11 +38,46 @@
 
 ## Circuit
 
+![Schematic for Quest 1: First light (LED, resistor, battery, multimeter)](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
    +12 V (red wire) ──── R ────►|──── 0 V (black wire)
                                 LED
                          (long lead on the R side)
 ```
+
+## Simulate it
+
+<!-- BEGIN generated:falstad -->
+**[▶ Open this circuit in the Falstad simulator](https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%205e-06%2010.2%2050%205%2050%205e-11%0Av%2064%20224%2064%2096%200%200%2040%2012%200%200%200.5%0Aw%2064%2096%20160%2096%200%0Ar%20160%2096%20256%2096%200%201000%0A162%20256%2096%20256%20224%202%20default-led%201%200%200%200.01%0Aw%20256%20224%2064%20224%200%0A)** (runs in your web browser, nothing to install).
+
+Hover over a part to see its voltage and current. Double-click the resistor to change its value (try 680 Ω and 10 kΩ) and watch the LED's current change.
+
+If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, choose **File → Import From Text**, and paste the contents of [falstad.txt](falstad.txt).
+<!-- END generated:falstad -->
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 1: battery, resistor, LED](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| R | 1 kΩ | lead 1 → b6, lead 2 → b10 |
+| LED | red LED | anode (+; on an LED, the long lead) → c10, cathode (−, band/flat side) → c13 |
+| wire | red jumper | T+6 ↔ a6 |
+| wire | black jumper | a13 ↔ T-13 |
+| BAT+ | 8×AA + (red) | T+2 |
+| BAT- | 8×AA − (black) | T-2 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

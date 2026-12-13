@@ -30,6 +30,10 @@ The snap-back also produces the scope's trigger pulse. You'll build exactly that
 
 ## How the current source works
 
+![Schematic for Quest 10: Ramp generator, a mini sweep circuit](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
   +12 V ──┬──────────────┬
           │              │
@@ -51,6 +55,42 @@ base, so there's about 0.65 V across R_E, whatever the collector is doing. The c
 **ramp speed = I / C = 0.1 mA / 100 µF ≈ 1 V per second.**
 
 (The diodes also cancel the transistor's own 0.65 V drop as temperature changes. AoE likes this trick.)
+
+## Simulate it
+
+<!-- BEGIN generated:falstad -->
+**[▶ Open this circuit in the Falstad simulator](https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%200.002%2010.2%2050%2012%2050%205e-11%0AR%2096%2032%2096%2016%200%200%2040%2012%200%200%200.5%0Ad%2096%2032%2096%2080%202%201N4148%0Ad%2096%2080%2096%20128%202%201N4148%0Ar%2096%20128%2096%20224%200%2010000%0Ag%2096%20224%2096%20240%200%200%0AR%20160%2032%20160%2016%200%200%2040%2012%200%200%200.5%0Ar%20160%2032%20160%20112%200%206800%0At%2096%20128%20160%20128%200%20-1%200%200%20200%20default%0Ac%20160%20144%20160%20224%200%200.0001%200%200.001%0Ag%20160%20224%20160%20240%200%200%0Aw%20160%20144%20224%20144%200%0As%20224%20144%20224%20176%200%201%20false%0Ar%20224%20176%20224%20224%200%20100%0Ag%20224%20224%20224%20240%200%200%0A)** (runs in your web browser, nothing to install).
+
+Hover over the capacitor: its voltage climbs in a straight line, about 1 V per second, then stops near 11 V. Close the switch to reset it, open it to start again. Compare with Quest 5's curved RC charge.
+
+If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, choose **File → Import From Text**, and paste the contents of [falstad.txt](falstad.txt).
+<!-- END generated:falstad -->
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 10: constant-current ramp (Part A)](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| Q1 | 2N3906 | E → c10, B → c11, C → c12 |
+| RE | 6.8 kΩ | lead 1 → T+10, lead 2 → a10 |
+| D1 | 1N4148 | anode (+; on an LED, the long lead) → T+5, cathode (−, band/flat side) → a7 |
+| D2 | 1N4148 | anode (+; on an LED, the long lead) → b7, cathode (−, band/flat side) → b11 |
+| R | 10 kΩ | lead 1 → e11, lead 2 → g11 |
+| C | 100 µF | + lead → e12, − lead → h14 |
+| wire | black jumper | j11 ↔ B-11 |
+| wire | black jumper | j14 ↔ B-14 |
+| SUP+ | +12 V | T+1 |
+| SUP- | 0 V | B-1 |
+| RAMP | RAMP: meter + | d12 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

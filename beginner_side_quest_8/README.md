@@ -47,6 +47,10 @@ being an oscillator.
 
 ## Circuit
 
+![Schematic for Quest 8: Schmitt-trigger oscillators (CD40106): flasher, tone and beeper](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
                  ┌─── 100 kΩ ───┐                         ┌─── 47 kΩ ───┐
                  │              │                         │             │
@@ -58,6 +62,51 @@ being an oscillator.
   Pin 14 → +12 V, pin 7 → 0 V, 0.1 µF from pin 14 to pin 7 (as close to the chip as you can).
   Unused inputs 5, 9, 11, 13 → 0 V.  Leave unused outputs 6, 8, 10, 12 unconnected.
 ```
+
+## Simulate it
+
+<!-- BEGIN generated:falstad -->
+**[▶ Open this circuit in the Falstad simulator](https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%205e-06%2010.2%2050%2012%2050%205e-11%0A183%2096%2096%20160%2096%200%200.5%204.7%207.1%2012%200%0Aw%20160%2096%20160%2048%200%0Ar%20160%2048%2096%2048%200%20100000%0Aw%2096%2048%2096%2096%200%0Ac%2096%2096%2096%20160%200%204.7e-06%200%200.001%0Ag%2096%20160%2096%20176%200%200%0Ar%20160%2096%20224%2096%200%202200%0A162%20224%2096%20224%20160%202%20default-led%201%200%200%200.01%0Ag%20224%20160%20224%20176%200%200%0A183%2096%20320%20160%20320%200%200.5%204.7%207.1%2012%200%0Aw%20160%20320%20160%20272%200%0Ar%20160%20272%2096%20272%200%2047000%0Aw%2096%20272%2096%20320%200%0Ac%2096%20320%2096%20384%200%202.2e-08%200%200.001%0Ag%2096%20384%2096%20400%200%200%0Aw%20160%2096%20160%20144%200%0Ad%20160%20144%20160%20208%202%201N4148%0As%20160%20208%2080%20208%200%201%20false%0Aw%2080%20208%2048%20208%200%0Aw%2048%20208%2048%20320%200%0Aw%2048%20320%2096%20320%200%0A)** (runs in your web browser, nothing to install).
+
+The simulator's Schmitt inverter is ideal, with thresholds set to roughly a CD40106's at 12 V (4.7 V and 7.1 V). It has no piezo, so right-click the lower inverter and choose **View in New Scope** to see the tone. Click the switch to add the beeper diode (Part C). Slide **Simulation Speed** to the right if the flasher is slow.
+
+If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, choose **File → Import From Text**, and paste the contents of [falstad.txt](falstad.txt).
+<!-- END generated:falstad -->
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 8: CD40106 flasher, tone and beeper](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| U1 | CD40106 | pin 1 at f10, notch to the left (pins 8–14 along row e) |
+| CB | 0.1 µF | lead 1 → T+8, lead 2 → T-8 |
+| R1 | 100 kΩ | lead 1 → g10, lead 2 → i11 |
+| C1 | 4.7 µF | + lead → j10, − lead → B-10 |
+| R2 | 2.2 kΩ | lead 1 → i5, lead 2 → i2 |
+| LED | red LED | anode (+; on an LED, the long lead) → j2, cathode (−, band/flat side) → B-2 |
+| R3 | 47 kΩ | lead 1 → g12, lead 2 → i13 |
+| C2 | 0.022 µF | lead 1 → j12, lead 2 → B-12 |
+| PZ | piezo | lead 1 → j13, lead 2 → B-13 |
+| D1 | 1N4148 | anode (+; on an LED, the long lead) → g11, cathode (−, band/flat side) → h12 |
+| wire | black jumper | T-25 ↔ B-25 |
+| wire | red jumper | a10 ↔ T+10 |
+| wire | black jumper | j16 ↔ B-16 |
+| wire | black jumper | a11 ↔ T-11 |
+| wire | black jumper | a13 ↔ T-13 |
+| wire | black jumper | a15 ↔ T-15 |
+| wire | black jumper | j14 ↔ B-14 |
+| wire | green jumper | h11 ↔ h5 |
+| SUP+ | +12 V | T+1 |
+| SUP- | 0 V | B-1 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

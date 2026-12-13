@@ -45,6 +45,10 @@ receiver. You'll also learn the practical side of RF: short leads, bypassing, an
 
 ## Circuit
 
+![Schematic for Quest 16: Hear the atomic clock, a WWV receiver (SA602AN + LM386)](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
    9 V ──┬─────────────────────────────────────────────────────────► LM386 module +9 V
          │
@@ -62,6 +66,49 @@ receiver. You'll also learn the practical side of RF: short leads, bypassing, an
                 0.022 µF
    pin 5 (OUT_B) ──┘
 ```
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 16: WWV receiver (breadboard trial)](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| U2 | 78L05 | OUT → h3, GND → h4, IN → h5 |
+| C5 | 1 µF | + lead → T+6, − lead → T-6 |
+| U3 | 10 MHz | pin 1 at f8, notch to the left (pins 8–14 along row e) |
+| RL1 | 1 kΩ | lead 1 → b14, lead 2 → b19 |
+| RL2 | 68 Ω | lead 1 → a19, lead 2 → T-19 |
+| CLO | 0.001 µF | lead 1 → c19, lead 2 → c26 |
+| U1 | SA602AN | pin 1 at f24, notch to the left (pins 5–8 along row e) |
+| CB | 0.1 µF | lead 1 → T+23, lead 2 → T-23 |
+| C2 | 0.1 µF | lead 1 → j25, lead 2 → B-25 |
+| VR | 1 kΩ RF gain | lead 1 → h18, wiper → h19, lead 3 → h20 |
+| CIN | 0.001 µF | lead 1 → g19, lead 2 → g24 |
+| CLP | 0.022 µF | lead 1 → h27, lead 2 → d27 |
+| CO | 10 µF | + lead → i27, − lead → i31 |
+| wire | black jumper | T-36 ↔ B-36 |
+| wire | red jumper | j5 ↔ B+5 |
+| wire | black jumper | j4 ↔ B-4 |
+| wire | red jumper | f3 ↔ T+3 |
+| wire | red jumper | a8 ↔ T+8 |
+| wire | black jumper | j14 ↔ B-14 |
+| wire | red jumper | a24 ↔ T+24 |
+| wire | black jumper | j26 ↔ B-26 |
+| wire | black jumper | j20 ↔ B-20 |
+| BAT+ | 9 V battery + (red) | B+1 |
+| BAT- | 9 V battery − (black) | B-1 |
+| ANT | antenna wire | j18 |
+| MODIN | LM386 module IN | j31 |
+| MOD+ | LM386 module +9 V | B+35 |
+| MOD- | LM386 module 0 V | B-35 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

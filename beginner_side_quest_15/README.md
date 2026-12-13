@@ -40,6 +40,10 @@ appear on your SDR.
 
 ## Circuit
 
+![Schematic for Quest 15: SA602AN mixer lab (sum and difference frequencies)](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
                                    +5 V
                                     │
@@ -58,6 +62,39 @@ appear on your SDR.
 * **RF divider:** 4.7 kΩ / 100 Ω takes the 5 V square wave down to about 0.1 V peak-to-peak.
 * **LO divider:** 1 kΩ / 68 Ω gives about 0.32 V peak-to-peak, above the datasheet's 200 mV minimum.
 * All three circuits (3.58 MHz oscillator, 10 MHz can, SA602) share one 5 V supply and one 0 V.
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 15: SA602AN mixer lab](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| U1 | SA602AN | pin 1 at f10, notch to the left (pins 5–8 along row e) |
+| CB | 0.1 µF | lead 1 → T+9, lead 2 → T-9 |
+| C2 | 0.1 µF | lead 1 → j11, lead 2 → B-11 |
+| RA1 | 4.7 kΩ | lead 1 → h2, lead 2 → h6 |
+| RA2 | 100 Ω | lead 1 → j6, lead 2 → B-6 |
+| CIN | 0.001 µF | lead 1 → g6, lead 2 → g10 |
+| RL1 | 1 kΩ | lead 1 → b3, lead 2 → b7 |
+| RL2 | 68 Ω | lead 1 → a7, lead 2 → T-7 |
+| CLO | 0.001 µF | lead 1 → c7, lead 2 → c12 |
+| COUT | 0.001 µF | lead 1 → h13, lead 2 → h17 |
+| wire | black jumper | T-24 ↔ B-24 |
+| wire | red jumper | a10 ↔ T+10 |
+| wire | black jumper | j12 ↔ B-12 |
+| SUP+ | +5 V from Quest 4 | T+1 |
+| SUP- | 0 V | B-1 |
+| RF | 3.58 MHz from Quest 13 pin 4 | j2 |
+| LO | 10 MHz from Quest 14 pin 8 | a3 |
+| ANT | 30 cm wire to the SDR | j17 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

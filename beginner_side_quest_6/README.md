@@ -35,6 +35,10 @@ Several of them work as switches: for example, the transistor that resets the sw
 
 ## Circuits
 
+![Schematic for Quest 6: The transistor as a switch](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
   NPN low-side switch                        PNP high-side switch
 
@@ -46,6 +50,48 @@ Several of them work as switches: for example, the transistor that resets the sw
   control = +5 V → LED on                    control = 0 V  → LED on
   control = 0 V  → LED off                   control = +5 V → LED off
 ```
+
+## Simulate it
+
+<!-- BEGIN generated:falstad -->
+**[▶ Open this circuit in the Falstad simulator](https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%205e-06%2010.2%2050%205%2050%205e-11%0AR%20224%2032%20224%2016%200%200%2040%205%200%200%200.5%0Ar%20224%2032%20224%2096%200%20330%0A162%20224%2096%20224%20160%202%20default-led%201%200%200%200.01%0At%20176%20176%20224%20176%200%201%200%200%20200%20default%0Ag%20224%20192%20224%20208%200%200%0Ar%2096%20176%20176%20176%200%2010000%0AR%2032%20112%2032%2096%200%200%2040%205%200%200%200.5%0As%2032%20112%2096%20112%200%201%20false%0Aw%2096%20112%2096%20176%200%0Ar%2096%20176%2096%20240%200%20100000%0Ag%2096%20240%2096%20256%200%200%0AR%20544%2032%20544%2016%200%200%2040%205%200%200%200.5%0Aw%20544%2032%20544%2064%200%0At%20496%2080%20544%2080%200%20-1%200%200%20200%20default%0Ar%20544%2096%20544%20160%200%20330%0A162%20544%20160%20544%20224%202%20default-led%201%200%200%200.01%0Ag%20544%20224%20544%20240%200%200%0Ar%20416%2080%20496%2080%200%2010000%0AR%20352%2080%20352%2064%200%200%2040%205%200%200%200.5%0As%20352%2080%20416%2080%200%201%20false%0Ar%20416%2080%20416%20144%200%20100000%0Ag%20416%20144%20416%20160%200%200%0A)** (runs in your web browser, nothing to install).
+
+Click a switch to set its control to +5 V (closed) or 0 V (open). The 100 kΩ resistors only stand in for you moving the control wire between the rails. Hover over each transistor to see its base current.
+
+If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, choose **File → Import From Text**, and paste the contents of [falstad.txt](falstad.txt).
+<!-- END generated:falstad -->
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 6: NPN switch (top), PNP switch (bottom)](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| R1 | 330 Ω | lead 1 → T+2, lead 2 → a2 |
+| LED1 | red LED | anode (+; on an LED, the long lead) → b2, cathode (−, band/flat side) → b6 |
+| Q1 | 2N3904 | E → e4, B → e5, C → e6 |
+| R2 | 10 kΩ | lead 1 → d5, lead 2 → d9 |
+| Q2 | 2N3906 | E → f4, B → f5, C → f6 |
+| R3 | 10 kΩ | lead 1 → g5, lead 2 → g9 |
+| R4 | 330 Ω | lead 1 → h6, lead 2 → h10 |
+| LED2 | red LED | anode (+; on an LED, the long lead) → i10, cathode (−, band/flat side) → i13 |
+| wire | red jumper | T+20 ↔ B+20 |
+| wire | black jumper | T-19 ↔ B-19 |
+| wire | black jumper | a4 ↔ T-4 |
+| wire | red jumper | j4 ↔ B+4 |
+| wire | black jumper | j13 ↔ B-13 |
+| SUP+ | +5 V from Quest 4 | T+1 |
+| SUP- | 0 V | T-1 |
+| CTRL1 | control (yellow): move to + or − rail | a9 |
+| CTRL2 | control (yellow): move to + or − rail | j9 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

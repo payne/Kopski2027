@@ -43,6 +43,10 @@ The capacitors keep it stable: without them a regulator can oscillate. Put them 
 
 ## Circuit
 
+![Schematic for Quest 4: Build a 5 V bench supply (78L05), your first soldering](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
               1N4148                 78L05
   BAT + ──o/o───►|────┬──────────── IN    OUT ──┬─────┬──────┬──── +5 V  (header pin 3)
@@ -54,6 +58,34 @@ The capacitors keep it stable: without them a regulator can oscillate. Put them 
 
   Header pin 1: +12 V "raw" (after the diode), for circuits that want the full battery voltage.
 ```
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 4: 78L05 5 V supply (breadboard trial)](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| D1 | 1N4148 | anode (+; on an LED, the long lead) → b2, cathode (−, band/flat side) → b6 |
+| C1 | 1 µF tant. | + lead → a6, − lead → T-6 |
+| U1 | 78L05 | OUT → e10, GND → e11, IN → e12 |
+| C2 | 0.1 µF | lead 1 → T+13, lead 2 → T-13 |
+| C3 | 4.7 µF | + lead → T+17, − lead → T-17 |
+| R1 | 1 kΩ | lead 1 → T+22, lead 2 → a22 |
+| LED | red LED | anode (+; on an LED, the long lead) → b22, cathode (−, band/flat side) → b25 |
+| wire | orange jumper | d6 ↔ d12 |
+| wire | black jumper | a11 ↔ T-11 |
+| wire | red jumper | a10 ↔ T+10 |
+| wire | black jumper | a25 ↔ T-25 |
+| BATSW | battery + (through the switch) | a2 |
+| BAT- | battery − (black) | T-1 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

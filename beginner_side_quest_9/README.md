@@ -32,6 +32,10 @@ transistors and compare them with what they should be. That's what this quest te
 
 Supply 12 V. Aim for about 1 mA of collector current, with the collector sitting near the middle of the supply.
 
+![Schematic for Quest 9: The common-emitter amplifier](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
              +12 V ──────┬───────────────┐
                          │               │
@@ -56,6 +60,46 @@ Supply 12 V. Aim for about 1 mA of collector current, with the collector sitting
 
 The divider current (about 0.1 mA) is ten times bigger than the base current (about 0.005 mA), so the base voltage
 hardly depends on β. That's the trick that makes the stage insensitive to which 2N3904 you use.
+
+## Simulate it
+
+<!-- BEGIN generated:falstad -->
+**[▶ Open this circuit in the Falstad simulator](https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%205e-06%2010.2%2050%2012%2050%205e-11%0AR%20128%2032%20128%2016%200%200%2040%2012%200%200%200.5%0Ar%20128%2032%20128%20144%200%20100000%0Ar%20128%20144%20128%20256%200%2015000%0Ag%20128%20256%20128%20272%200%200%0AR%20224%2032%20224%2016%200%200%2040%2012%200%200%200.5%0Ar%20224%2032%20224%20128%200%205600%0At%20176%20144%20224%20144%200%201%200%200%20200%20default%0Aw%20128%20144%20176%20144%200%0Ar%20224%20160%20224%20256%200%201000%0Ag%20224%20256%20224%20272%200%200%0Aw%20224%20160%20288%20160%200%0As%20288%20160%20288%20208%200%201%20false%0Ac%20288%20208%20288%20256%200%200.0001%200%200.001%0Ag%20288%20256%20288%20272%200%200%0Av%2032%20256%2032%20144%200%201%201000%200.02%200%200%200.5%0Ag%2032%20256%2032%20272%200%200%0Ac%2032%20144%2096%20144%200%201e-07%200%200.001%0Aw%2096%20144%20128%20144%200%0Aw%20224%20128%20352%20128%200%0Ac%20352%20128%20416%20128%200%201e-07%200%200.001%0Ar%20416%20128%20416%20256%200%20100000%0Ag%20416%20256%20416%20272%200%200%0A)** (runs in your web browser, nothing to install).
+
+The input is a 20 mV, 1 kHz sine wave standing in for Quest 8's tone. Right-click the input source and the 100 kΩ load and choose **View in New Scope** to compare them. The gain is about R_C / R_E ≈ 5.6. Close the switch (Part C) and the gain jumps, to well over 100.
+
+If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, choose **File → Import From Text**, and paste the contents of [falstad.txt](falstad.txt).
+<!-- END generated:falstad -->
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 9: common-emitter amplifier](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| Q1 | 2N3904 | E → c10, B → c11, C → c12 |
+| R1 | 100 kΩ | lead 1 → T+8, lead 2 → a11 |
+| RC | 5.6 kΩ | lead 1 → T+15, lead 2 → a12 |
+| R2 | 15 kΩ | lead 1 → e11, lead 2 → g11 |
+| RE | 1 kΩ | lead 1 → e10, lead 2 → g10 |
+| CE | 100 µF (Part C) | + lead → d10, − lead → h8 |
+| CIN | 0.1 µF | lead 1 → b6, lead 2 → b11 |
+| COUT | 0.1 µF | lead 1 → b12, lead 2 → b17 |
+| wire | black jumper | j11 ↔ B-11 |
+| wire | black jumper | j10 ↔ B-10 |
+| wire | black jumper | j8 ↔ B-8 |
+| SUP+ | +12 V | T+1 |
+| SUP- | 0 V | B-1 |
+| IN | IN (from Quest 8 tone) | a6 |
+| OUT | OUT (meter / scope / piezo) | a17 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

@@ -48,6 +48,10 @@ code that clubs like HBQRP love.
 
 ## Circuit
 
+![Schematic for Quest 17: A 40-metre QRP CW receiver (SA602AN crystal VXO + LM386)](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
   OSCILLATOR (SA602 internal, crystal VXO)
 

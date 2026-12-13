@@ -107,3 +107,50 @@ projects, each with a parts list, instructions and references (Art of Electronic
 - Quest 17's SA602 crystal-oscillator capacitor values (220 pF feedback) are scaled from G3OOU's notes, not tested.
   Ask Ray or build and adjust.
 - Jameco numbers for the extra parts weren't looked up (Jameco blocks scripted searches). Not committed.
+
+---
+
+## 2026-12-12: How to add schematic images to the side quests
+
+**Request:** How would you add images of the schematics in the side quests (in addition to the ASCII art)?
+
+**Answer (no files changed apart from this log):**
+- Recommended drawing each schematic as code with **schemdraw** (Python): a `schematic.py` in each quest folder
+  renders `schematic.svg`. Embed it in the quest's README above the ASCII art with `![...](schematic.svg)`.
+  GitHub renders SVG (repo remote: github.com/payne/Kopski2027). One `make_schematics.py` script would regenerate them all.
+  The source is plain text, so git diffs stay readable and the drawing can't drift away from the parts list.
+- Optional extras: **Falstad** circuit-simulator links (an interactive version of each circuit), and **Fritzing**
+  breadboard-view images (the club already uses Fritzing; a beginner can copy the layout wire by wire).
+- Not recommended as the main approach: KiCad (heavy for 17 small circuits) and hand-drawn PNGs (can't be diffed).
+- Crops of the original Kopski figures from the 1996 PDFs are easy (pdftoppm). Ask before putting them in a public repo,
+  since the magazine scans are copyrighted.
+- Noticed: quests 3, 12 and 14 have no fenced ASCII diagram.
+
+**Open items:** waiting for the user to choose before building anything.
+
+---
+
+## 2026-12-12: Schematics, simulations and breadboard drawings for the side quests
+
+**Request:** "For each side_quest with ascii art diagram create a schemdraw file in each quest folder, render
+schematic.svg and embed it in the quest's readme above the ascii art. Also do the extras involving falstad and fritzing."
+
+**What was done**
+
+- `schematic.py` + `schematic.svg` (schemdraw) for every quest with a text diagram: 1, 2, 4–11, 13, 15, 16, 17.
+  Each README shows the SVG just above the text diagram, with a caption.
+- `falstad.py` + `falstad.txt` and a one-click "Simulate it" link for quests 1, 2, 5, 6, 7, 8, 9, 10. Links for
+  Q7 and Q8 were opened in Chrome and checked: they load and run (the Q7 LEDs alternate). No simulations for 4, 11, 13,
+  15–17, because the simulator has no realistic 78L05 / LM386 / SA602 / crystal-oscillator models.
+- `breadboard.py` + `breadboard.svg` (Fritzing-style drawing, real resistor colour bands) for quests 1, 2, 4–11, 13,
+  15, 16, plus a hole-by-hole placement table in each README. Each layout is checked automatically against a netlist
+  before it's drawn (all pass; a deliberately misplaced lead was confirmed to fail). Quest 17 has no breadboard
+  drawing: it's an "ugly-style" toroid build.
+- Shared code: `tools/sqlib.py` (breadboard + Falstad), `tools/sa602.py` (SA602 symbol), and
+  `tools/make_side_quest_figures.py` (rebuilds everything):
+  `uv run --no-project --with schemdraw python tools/make_side_quest_figures.py`
+- New section in `beginner_side_quests.md`: "How to use the schematics, simulations and breadboard drawings",
+  including how to rebuild a layout in Fritzing. Real `.fzz` files were not generated: that can't be done reliably
+  from a script.
+
+Committed and pushed to origin/main at the user's request ("yes and push").

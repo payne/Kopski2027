@@ -28,6 +28,10 @@ Board 2's sweep width and offset controls are trimmers working as dividers.
 
 Two resistors in series across a voltage split it in proportion:
 
+![Schematic for Quest 2: Voltage dividers and trimmer pots](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
   V_in ──┬
          R1
@@ -43,6 +47,44 @@ behaves like a voltage V_out with a resistor (R1 ∥ R2) in series.
 A **trimmer** is a divider whose middle tap (the **wiper**) you can slide. The two end pins are the full
 resistance. The middle pin is the wiper. On a 3362P, the wiper is the pin on its own on one side of the triangle,
 usually marked "2". Check with the meter: the resistance between the two end pins doesn't change when you turn the screw.
+
+## Simulate it
+
+<!-- BEGIN generated:falstad -->
+**[▶ Open this circuit in the Falstad simulator](https://www.falstad.com/circuit/circuitjs.html?cct=%24%201%205e-06%2010.2%2050%205%2050%205e-11%0Av%2032%20224%2032%2064%200%200%2040%2012%200%200%200.5%0Aw%2032%2064%20128%2064%200%0Ar%20128%2064%20128%20144%200%2010000%0Ar%20128%20144%20128%20224%200%2010000%0Aw%20128%20224%2032%20224%200%0Aw%20128%20144%20192%20144%200%0As%20192%20144%20256%20144%200%201%20false%0Ar%20256%20144%20256%20224%200%2010000%0Aw%20256%20224%20128%20224%200%0Av%20352%20224%20352%2064%200%200%2040%2012%200%200%200.5%0Aw%20352%2064%20416%2064%200%0Ar%20416%2064%20480%2064%200%20680%0A174%20480%2064%20544%20112%200%2010000%200.5%20Trimmer%0A162%20512%20112%20512%20224%202%20default-led%201%200%200%200.01%0Aw%20512%20224%20352%20224%200%0A)** (runs in your web browser, nothing to install).
+
+Left: hover over the junction of R1 and R2 to read V_out, then click the switch to connect the 10 kΩ load and watch V_out sag from 6 V to 4 V. Right: drag the trimmer's slider (on the right-hand side of the simulator) to dim the LED.
+
+If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, choose **File → Import From Text**, and paste the contents of [falstad.txt](falstad.txt).
+<!-- END generated:falstad -->
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 2: divider with load (top), trimmer divider (bottom)](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| R1 | 10 kΩ | lead 1 → b4, lead 2 → b8 |
+| R2 | 10 kΩ | lead 1 → c8, lead 2 → c12 |
+| RL | 10 kΩ | lead 1 → e8, lead 2 → e12 |
+| VR | 10 kΩ | lead 1 → h16, wiper → h17, lead 3 → h18 |
+| wire | red jumper | T+24 ↔ B+24 |
+| wire | black jumper | T-23 ↔ B-23 |
+| wire | red jumper | T+4 ↔ a4 |
+| wire | black jumper | a12 ↔ T-12 |
+| wire | red jumper | j16 ↔ B+16 |
+| wire | black jumper | j18 ↔ B-18 |
+| BAT+ | 8×AA + (red) | T+1 |
+| BAT- | 8×AA − (black) | T-1 |
+| METER+ | meter + (wiper) | i17 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

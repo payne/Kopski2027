@@ -64,6 +64,70 @@ kit stays complete:
 | 1 more 3.5–13 pF trimmer cap | 134818 | Quest 17 |
 | Perfboard, small (BusBoard SB400) | 2125051 | Quests 4, 11 and the receivers |
 
+## How to use the schematics, simulations and breadboard drawings
+
+Most quests now have up to three pictures of the same circuit, as well as the original text diagram:
+
+| Quest | Schematic | Simulation (Falstad) | Breadboard drawing |
+|---|---|---|---|
+| 1, 2, 5, 6, 7, 8, 9, 10 | ✓ | ✓ | ✓ |
+| 4, 11, 13, 15, 16 | ✓ | — | ✓ |
+| 17 | ✓ | — | — |
+| 3, 12, 14 | — (no circuit diagram yet) | — | — |
+
+**Schematic** (`schematic.svg`). A proper circuit diagram, drawn from `schematic.py` with the free
+[schemdraw](https://schemdraw.readthedocs.io/) library. The text diagram under it shows the same circuit, for reading
+in a terminal. AoE's appendix on drawing schematics explains the conventions: lines that cross without a dot are
+**not** connected.
+
+**Simulation** ("Simulate it" section). One click opens the circuit in Paul Falstad's free
+[CircuitJS simulator](https://www.falstad.com/circuit/circuitjs.html), which runs in a web browser. Moving dots show current; hover over
+any part to read its voltage and current; click a switch to flip it; right-click a part and choose **View in New Scope**
+to graph it. The same circuit is saved as `falstad.txt`, which you can paste in with **File → Import From Text** if a link ever stops
+working. The simulator's parts are idealized, and it has no 78L05, LM386, SA602 or crystal-oscillator models that behave
+like the real ones, so quests 4, 11, 13 and 15–17 have no simulation. Build those for real.
+
+**Breadboard drawing** (`breadboard.svg`). Shows where every lead goes. Columns are numbered; rows a–e (top half) and
+f–j (bottom half); in each half, the five holes of one column are connected. The **+** and **−** rails run the
+length of the board. Parts are labelled with short names (R1, C2, Q1...) and listed with their values under the
+drawing; resistors show their real colour bands. The `<details>` table under each drawing lists every part, hole by hole.
+
+Every breadboard drawing is checked by a script: `breadboard.py` holds both the layout and the intended circuit (a
+"netlist"), and the script confirms every lead lands on the right connection before it draws the picture. A misplaced
+lead fails the check. Even so, compare it with the schematic as you build, because that's the skill you're learning.
+Your breadboard may number its rows or columns from the other end; only the connections matter.
+
+Quest 17 has no breadboard drawing: its toroid and crystal VXO are better built "ugly style" on copper-clad board, as
+the quest explains.
+
+### Building the layouts in Fritzing
+
+[Fritzing](https://fritzing.org) is the breadboard/schematic/PCB program Ed and Jim use. (The Fritzing project asks for
+a small contribution to download it; some Linux distributions package it.) To turn a drawing into a Fritzing file:
+
+1. **File → New**, then open the **Breadboard** view. A breadboard is already there; use the "half+" size for most
+   quests and the full size for Quest 16.
+2. Drag in each part from the **Core** parts bin (search by name, e.g. "resistor", "LED", "electrolytic", "NPN",
+   "IC"). In the **Inspector**, set the value: resistance, capacitance, transistor type, or for an IC the pin count and
+   chip label ("CD40106", "SA602AN", and so on).
+3. Push each lead into the hole listed in the placement table. A hole turns green when it connects.
+4. Drag from a hole to draw each jumper wire; right-click a wire to set its colour to match the drawing.
+5. Open the **Schematic** view. Fritzing has drawn "ratsnest" lines from your breadboard connections. Tidy them up and
+   compare them with `schematic.svg`: it's a second check.
+6. Save the `.fzz` file in the quest's folder so the club can share it.
+
+### Changing a drawing
+
+Edit `schematic.py`, `breadboard.py` or `falstad.py` in the quest folder, then rebuild everything from the repo root:
+
+```
+uv run --no-project --with schemdraw python tools/make_side_quest_figures.py
+```
+
+The script rewrites the SVG files and the generated parts of each README, and stops with a message if a breadboard
+layout doesn't match its netlist. The shared code is in `tools/sqlib.py` (breadboard drawings and Falstad links) and
+`tools/sa602.py` (the SA602 symbol).
+
 ## Safety, once, for all quests
 
 * Everything here runs on batteries at 12 V or less. That can't shock you, but a shorted AA pack can make a wire

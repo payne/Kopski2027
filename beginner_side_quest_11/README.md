@@ -41,6 +41,10 @@ analyzer's log amp (Board 4).
 
 ## Circuit (from the TI datasheet's typical application)
 
+![Schematic for Quest 11: LM386 audio amplifier](schematic.svg)
+
+*Drawn with [schemdraw](https://schemdraw.readthedocs.io/) from [schematic.py](schematic.py). The text diagram below shows the same circuit.*
+
 ```
                          +9 V ──┬──────────────┬─────────┐
                                 │              │+        │
@@ -56,6 +60,42 @@ analyzer's log amp (Board 4).
                         │  7 (open)     │  │
                         └───────────────┘ 0 V
 ```
+
+## Breadboard layout
+
+<!-- BEGIN generated:breadboard -->
+![Breadboard layout for Quest 11: LM386 audio amplifier](breadboard.svg)
+
+*Fritzing-style layout drawn from [breadboard.py](breadboard.py). A script checked it against the circuit: every lead lands on the right net. To make it in Fritzing, see [How to use these drawings](../beginner_side_quests.md#how-to-use-the-schematics-simulations-and-breadboard-drawings).*
+
+<details><summary>Placement table (part by part)</summary>
+
+| Part | Value / type | Holes |
+|---|---|---|
+| U1 | LM386 | pin 1 at f10, notch to the left (pins 5–8 along row e) |
+| C1 | 100 µF | + lead → T+7, − lead → T-7 |
+| C2 | 0.1 µF | lead 1 → T+8, lead 2 → T-8 |
+| C3 | 10 µF (gain 200) | + lead → h8, − lead → c8 |
+| VR | 10 kΩ volume | lead 1 → g4, wiper → g5, lead 3 → g6 |
+| C4 | 220 µF | + lead → b13, − lead → b17 |
+| RZ | 10 Ω | lead 1 → c13, lead 2 → c15 |
+| CZ | 0.047 µF | lead 1 → a15, lead 2 → T-15 |
+| wire | black jumper | T-26 ↔ B-26 |
+| wire | red jumper | a12 ↔ T+12 |
+| wire | black jumper | j11 ↔ B-11 |
+| wire | black jumper | j13 ↔ B-13 |
+| wire | blue jumper | g10 ↔ g8 |
+| wire | blue jumper | d10 ↔ d8 |
+| wire | green jumper | i5 ↔ i12 |
+| wire | black jumper | j6 ↔ B-6 |
+| SUP+ | +9 V (battery red) | T+1 |
+| SUP- | 0 V (battery black) | B-1 |
+| IN | IN (signal) | j4 |
+| SPK+ | speaker | a17 |
+| SPK- | speaker (other lead) | T-25 |
+
+</details>
+<!-- END generated:breadboard -->
 
 ## Instructions
 

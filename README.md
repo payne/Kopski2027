@@ -45,5 +45,6 @@ Full-issue PDF archives of these magazines are hosted online by World Radio Hist
 * [PARTS_MANIFEST.md](PARTS_MANIFEST.md): per-board parts lists and modern substitutes
 * [jameco_parts.md](jameco_parts.md): parts you can order from Jameco (part numbers, prices, stock as of 2026-12-12)
 * [missing_parts.md](missing_parts.md): parts Jameco doesn't sell, with other sources
+* [beginner_side_quests.md](beginner_side_quests.md): 17 small beginner projects (folders `beginner_side_quest_1` … `_17`) built from the Kopski parts, in suggested order
 * Article PDFs (full magazine issues): Part 1 `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`, Part 2 `Part2_Page55_Kopski_Spectrum_Analyzer_EN-1996-10.pdf`, Part 3 `Part3_Page50_Kopski_Spectrum_Analyzer_EN-1996-11.pdf`
 * [claude-log.md](claude-log.md): log of Claude interactions

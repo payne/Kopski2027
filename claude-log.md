@@ -75,3 +75,35 @@ parts manifest. Log all interactions in claude-log.md.
 - **Low stock for a 6-person group buy:** 20 kΩ trimmer #254002 (15 left), 10 MHz oscillator #27887 (32 left).
 
 **Open items:** check that the resistor kit includes 1.3 kΩ and 5.1 kΩ; confirm the substitutes with Ray. Not committed.
+
+---
+
+## 2026-12-12: Beginner side quests
+
+**Request:** Using the parts in `jameco_parts.md`, create numbered `beginner_side_quest_N` folders for small beginner
+projects, each with a parts list, instructions and references (Art of Electronics, YouTube, respected websites).
+
+**What Claude did:**
+- Created 17 folders, `beginner_side_quest_1` … `beginner_side_quest_17`, each with a `README.md`: what you'll learn,
+  the Kopski board it prepares for, a parts list (Kopski/Jameco numbers plus extras to buy), circuit, step-by-step
+  instructions, a results table, troubleshooting, going further, and references.
+- Order: 1 LED/Ohm's law · 2 dividers/trimmers · 3 diodes · 4 78L05 5 V supply (first soldering) · 5 RC timing ·
+  6 transistor switch · 7 astable blinker · 8 CD40106 Schmitt oscillators · 9 common-emitter amp · 10 ramp/sweep
+  generator · 11 LM386 audio amp · 12 CD4069UB logic + AM-band oscillator · 13 crystal oscillator + RTL-SDR ·
+  14 10 MHz comb generator vs WWV · 15 SA602 mixer lab · 16 WWV direct-conversion receiver · 17 40 m QRP CW receiver.
+- Wrote `beginner_side_quests.md` (index, a shared shopping list, the spares to add to the Jameco order so the analyzer
+  kit stays complete, safety notes, core references) and linked it from `README.md`.
+- Checked every web link with curl on 2026-12-12 (all 200 except bourns.com, which blocks scripts). YouTube references
+  are channel pages or YouTube searches rather than single videos.
+
+**Key findings:**
+- NXP no longer hosts the SA602A datasheet (part is "no longer manufactured"). A Rev. 3 copy is at
+  https://www.eg.bucknell.edu/~dkelley/eceg497/Datasheet_SA602A.pdf. It confirms the pinout, 4.5–8 V supply, 1.5 kΩ
+  ports, and that an external LO needs ≥200 mV p-p into pin 6 through a DC-blocking capacitor.
+- Extra parts not on the Kopski list: breadboard, multimeter, electrolytic and ceramic assortments, passive piezo,
+  LM386N-1, 3.579545 MHz and 7.030 MHz crystals, T37-2 toroid, 8 Ω speaker, 9 V battery, RTL-SDR Blog V4.
+
+**Open items:**
+- Quest 17's SA602 crystal-oscillator capacitor values (220 pF feedback) are scaled from G3OOU's notes, not tested.
+  Ask Ray or build and adjust.
+- Jameco numbers for the extra parts weren't looked up (Jameco blocks scripted searches). Not committed.

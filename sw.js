@@ -9,7 +9,7 @@ const NET_TIMEOUT = 4000;
 const QUESTS = 17;
 const PRECACHE = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-  'README.md', 'bookmarks.md', 'concepts.md', 'claude-log.md', 'log.md',
+  'README.md', 'bookmarks.md', 'concepts.md', 'concepts-quiz.md', 'bibliography.md', 'claude-log.md', 'log.md',
   'BUILD_PLAN.md', 'PARTS_MANIFEST.md', 'jameco_parts.md', 'missing_parts.md', 'beginner_side_quests.md',
   // side quests: not every quest has every drawing; missing files are skipped
   ...Array.from({ length: QUESTS }, (_, i) => ['README.md', 'schematic.svg', 'breadboard.svg'].map(f => `beginner_side_quest_${i + 1}/${f}`)).flat(),

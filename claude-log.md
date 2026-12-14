@@ -232,3 +232,40 @@ No files changed apart from this log.
   the new pages (`bookmarks.md`, `concepts.md`, `log.md`), `CLAUDE.md` and this log, and pushed to origin/main.
 - Next step for the user: Settings → Pages → Source: **GitHub Actions**, and make the repo public (or use a paid plan)
   so Pages can publish it.
+
+## 2026-12-13 — Concepts, quiz, bibliography, and remembering your place
+
+### Prompt
+> https://payne.github.io/Kopski2027/#concepts has nothing in it.  Build a bunch of stuff based on all of the side quests as well as Kopski's articles.  In addition to referencing the book "The Art of Electronics" please reference https://www.ibiblio.org/kuphaldt/electricCircuits/ for the concepts being learned and practiced in the side quests & Kopski's articles.  In addition to building a page that looks like https://payne.github.io/os/#concepts Build a page that looks like https://payne.github.io/os/#concepts/quiz use local storage to remember where the user is located in the website and always return to that spot.
+>
+> In the hamburger menu build a bibliography page.
+
+### Response
+- **Why Concepts was empty:** the deploy artifact was fine (downloaded and checked), but GitHub Pages served `concepts.md`,
+  `README.md`, `missing_parts.md` and some SVGs as 0-byte files, even with its cache bypassed. A fault on GitHub's
+  side; the next deploy replaces them.
+- `concepts.md` rewritten: 87 cards in 11 sections (bench skills, DC, capacitors/inductors, diodes, transistors, power,
+  oscillators, amplifiers, signals, radio and mixing, the Kopski analyzer), drawn from all 17 side quests and the three
+  articles. Every card ends with **Learn more:** *AoE3* / *LAoE* chapters, links to the exact chapter or section of
+  Kuphaldt's *Lessons in Electric Circuits* (96 links, all checked: HTTP 200 and the section anchor exists), the side
+  quest that practises it, and the Kopski part and figure.
+- `concepts-quiz.md`: 69 questions (single choice and select-all), each linking back to its concept card and side quest.
+  The quiz engine was ported from the `os` site: Notes | Quiz switch, Check / Grade quiz, report, filters, random
+  quizzes, one-question pages, Export JSON; answers saved in `localStorage`.
+- `bibliography.md`, in the ☰ menu under "Reference": the articles, textbooks (AoE3, AoE 2nd ed., LAoE, LIEC and its six
+  volumes), RF books, datasheets, tutorials and tools.
+- Remembering your place: `localStorage` keeps the last page (`lastHash`) and the scroll position of each page (`pos`).
+  Opening the site with no `#page` returns to the last page at the same spot; every tab reopens where you left it.
+  The brand link now goes to `#home`.
+- Tested in headless Chromium: 15 checks pass (cards, links, quiz grading and persistence, random quiz, reopening at
+  the saved page and scroll position, bibliography, side-quest drawings, no JavaScript errors).
+- Files: `index.html`, `sw.js`, `concepts.md`, `concepts-quiz.md` (new), `bibliography.md` (new), `CLAUDE.md`, `claude-log.md`.
+
+## 2026-12-13 — Commit and push concepts, quiz and bibliography
+
+### Prompt
+> yes
+
+### Response
+- Committed and pushed the concepts, quiz, bibliography and place-remembering changes to origin/main, then checked
+  the live site once the deploy finished.

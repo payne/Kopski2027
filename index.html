@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopski Spectrum Analyzer 2027</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>if (localStorage.getItem('floatingHeader') === 'off') document.documentElement.classList.add('static-header');</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel-2: #1e222b; --border: #2a2f3a;
+    --text: #e6e8ec; --muted: #9aa3b2; --accent: #16a34a; --accent-soft: rgba(22,163,74,.14);
+    --link: #6cc6ff; --code-bg: #0b0d11; --shadow: 0 1px 2px rgba(0,0,0,.4);
+    --radius: 10px;
+    --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #f5f6f8; --panel: #ffffff; --panel-2: #f0f1f4; --border: #dcdfe5;
+    --text: #1b1d22; --muted: #5d6573; --accent: #15803d; --accent-soft: rgba(21,128,61,.09);
+    --link: #0066cc; --code-bg: #f3f4f6; --shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--sans); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+  }
+  .static-header header { position: relative; }
+  .bar { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; margin-right: auto; cursor: pointer; flex-wrap: wrap; }
+  .brand .logo { width: 24px; height: 24px; flex: none; }
+  .brand small { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .brand .build { color: var(--muted); font: 400 12px var(--mono); position: relative; }
+  .brand .build a { color: var(--muted); }
+  .brand .build a:hover { color: var(--link); }
+  .sha-btn { border: 0; background: none; padding: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline dotted; }
+  .sha-btn:hover, .sha-btn[aria-expanded="true"] { color: var(--link); }
+  .offline-badge { background: var(--accent); color: #fff; border-radius: 4px; padding: 0 5px; font: 700 11px var(--sans); }
+  .menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 50; width: max-content; min-width: 240px; max-width: 90vw; padding: 6px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    font: 400 14px var(--sans); color: var(--text); cursor: default; }
+  .menu[hidden] { display: none; }
+  .menu button, .menu a { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 0; border-radius: 6px;
+    background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .menu button:hover, .menu a:hover { background: var(--panel-2); text-decoration: none; }
+  .menu .sw { margin-left: auto; width: 32px; height: 18px; border-radius: 999px; background: var(--border); position: relative; flex: none; transition: background .15s; }
+  .menu .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .menu [aria-checked="true"] .sw { background: var(--accent); }
+  .menu [aria-checked="true"] .sw::after { left: 16px; }
+  .menu .status { color: var(--muted); font-size: 12px; padding: 6px 10px 2px; border-top: 1px solid var(--border); margin-top: 4px; }
+  .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1100; display: flex; gap: 12px; align-items: center;
+    background: var(--panel); color: var(--text); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 14px; max-width: calc(100vw - 24px); }
+  .toast[hidden] { display: none; }
+  nav { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
+  nav button {
+    border: 0; background: transparent; color: var(--muted); font: 600 14px var(--sans);
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  }
+  nav button:hover { color: var(--text); }
+  nav button[aria-selected="true"] { background: var(--accent); color: #fff; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 14px;
+  }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px; }
+  .hero h1 { margin: 0 0 4px; font-size: 26px; line-height: 1.25; }
+  .hero p { margin: 0 0 20px; color: var(--muted); }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .toolbar input[type="search"], .toolbar select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; font: 14px var(--sans); max-width: 100%;
+  }
+  .toolbar input[type="search"] { flex: 1 1 280px; min-width: 200px; }
+  .toolbar input:focus, .toolbar select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .count { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer;
+  }
+  .chip:hover { color: var(--text); }
+  .chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .bm {
+    display: flex; flex-direction: column; gap: 8px; padding: 16px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); color: var(--text); transition: border-color .15s, transform .15s;
+  }
+  .bm:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+  .bm .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .bm .title { font-weight: 650; }
+  .bm .ext { color: var(--muted); font-size: 13px; }
+  .bm .host { color: var(--muted); font: 12px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bm .notes { color: var(--muted); font-size: 13px; }
+  .bm .notes code { font: 12px var(--mono); background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
+  .bm .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; }
+  .cat { background: var(--accent); color: #fff; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .tag { background: var(--panel-2); color: var(--muted); border-radius: 4px; padding: 1px 7px; font-size: 11px; }
+  .date { color: var(--muted); font-size: 11px; margin-left: auto; }
+
+  .group { margin-bottom: 28px; scroll-margin-top: 80px; }
+  .group > .group-head { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 12px; }
+  .group > .group-head h2 { margin: 0; font-size: 20px; }
+  .open {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+    color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px;
+    background: var(--panel); white-space: nowrap; margin-left: auto;
+  }
+  .open:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
+  details.card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 10px; box-shadow: var(--shadow); scroll-margin-top: 80px;
+  }
+  details.card > summary {
+    list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; gap: 10px; font-weight: 600;
+  }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary::before { content: "▸"; color: var(--accent); transition: transform .15s; }
+  details.card[open] > summary::before { transform: rotate(90deg); }
+  .card-body { padding: 0 16px 14px 36px; }
+
+  .md { overflow-wrap: anywhere; }
+  .md h1 { font-size: 26px; } .md h2 { font-size: 20px; } .md h3 { font-size: 17px; }
+  .md p, .md li { color: var(--text); }
+  .md img { max-width: 100%; height: auto; border-radius: 6px; background: #fff; }
+  .md :not(pre) > code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; font: 13px var(--mono); }
+  .md pre {
+    position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 14px; overflow-x: auto; font: 13px/1.55 var(--mono); overflow-wrap: normal;
+  }
+  .md pre .copy {
+    position: absolute; top: 6px; right: 6px; font: 600 11px var(--sans); color: var(--muted);
+    background: var(--panel); border: 1px solid var(--border); border-radius: 5px; padding: 2px 8px; cursor: pointer; opacity: 0;
+  }
+  .md pre:hover .copy, .md pre .copy:focus { opacity: 1; }
+  @media (hover: none) { .md pre .copy { opacity: 1; } }
+  .md .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  .md table { border-collapse: collapse; width: 100%; font-size: 14px; overflow-wrap: normal; }
+  .md th, .md td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .md th { background: var(--panel-2); }
+  .md blockquote { margin: 0; padding: 4px 14px; border-left: 3px solid var(--accent); color: var(--muted); background: var(--panel-2); border-radius: 0 6px 6px 0; }
+  .md blockquote p { color: var(--muted); }
+  .intro { margin-bottom: 18px; }
+
+  .empty, .error { padding: 32px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }
+  .error code { font-family: var(--mono); }
+
+  .viewer { max-width: 880px; margin: 0 auto; }
+  .viewer .crumbs { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; border-top: 1px solid var(--border); }
+  .fork-ribbon { position: fixed; top: 0; right: 0; width: 150px; height: 150px; overflow: hidden; z-index: 1000; pointer-events: none; }
+  .fork-ribbon a { position: absolute; top: 38px; right: -46px; width: 200px; transform: rotate(45deg); pointer-events: auto;
+    background: #15803d; color: #fff; text-align: center; font: 700 13px/1 sans-serif; padding: 8px 0; text-decoration: none;
+    letter-spacing: .3px; box-shadow: 0 2px 6px rgba(0,0,0,.35); border-top: 1px dashed rgba(255,255,255,.6); border-bottom: 1px dashed rgba(255,255,255,.6); }
+  .fork-ribbon a:hover { background: #116632; }
+  .btn { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); border-radius: 7px; padding: 5px 12px; font: 600 13px var(--sans); cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ---------- Hamburger menu ---------- */
+  .burger { position: relative; }
+  .burger .menu { left: 0; max-height: min(75vh, 640px); overflow-y: auto; }
+  .burger .menu a[aria-current="page"] { background: var(--accent-soft); }
+  .burger .menu .label { color: var(--muted); font: 700 11px var(--sans); text-transform: uppercase; letter-spacing: .06em; padding: 10px 10px 4px; }
+  .burger .menu .label:not(:first-child) { border-top: 1px solid var(--border); margin-top: 4px; }
+  .burger .menu .tick { margin-left: auto; padding-left: 12px; color: var(--accent); font-weight: 700; }
+  .burger .menu .prog { margin-left: auto; padding-left: 12px; color: var(--muted); font-size: 12px; }
+
+  /* ---------- Side-quest progress ---------- */
+  .quest-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .quest-bar.done { border-color: var(--accent); background: var(--accent-soft); }
+  .quest-bar label { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; }
+  .quest-bar input { accent-color: var(--accent); width: 18px; height: 18px; }
+  .quest-bar .nav { margin-left: auto; display: flex; gap: 8px; }
+  .quest-bar .muted { color: var(--muted); font-size: 13px; }
+  .meter { height: 8px; background: var(--panel-2); border-radius: 999px; overflow: hidden; flex: 1 1 160px; }
+  .meter span { display: block; height: 100%; background: var(--accent); }
+
+  @media (min-width: 701px) and (max-width: 1500px) { .bar { padding-right: 120px; } }   /* keep the ◐ button clear of the ribbon */
+  @media (max-width: 700px) {
+    .fork-ribbon { display: none; }
+    .bar { padding: 10px 12px; gap: 8px 10px; }
+    .brand { font-size: 16px; flex: 1 1 0; min-width: 0; row-gap: 0; }
+    .brand small { display: none; }
+    .brand .build { flex-basis: 100%; font-size: 11px; }
+    nav { order: 10; width: 100%; overflow-x: auto; justify-content: space-between; }
+    nav button { padding: 6px 10px; flex: 1; }
+    main { padding: 16px 12px 48px; }
+    .card-body { padding: 0 12px 12px 16px; }
+    .hero h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="fork-ribbon"><a href="https://github.com/payne/Kopski2027" target="_blank" rel="noopener">Fork me on GitHub</a></div>
+<header>
+  <div class="bar">
+    <div class="burger" id="burger-wrap">
+      <button class="icon-btn" id="burger" aria-haspopup="menu" aria-expanded="false" aria-controls="burger-menu" title="Menu: build plan, parts, side quests">☰</button>
+      <div class="menu" id="burger-menu" role="menu" hidden></div>
+    </div>
+    <div class="brand" title="Back to the main page"><img class="logo" src="icons/icon.svg" alt="">Kopski HSA <small>HBQRP 2027 build</small><span class="build" id="build"></span></div>
+    <nav id="tabs" role="tablist"></nav>
+    <button class="icon-btn" id="theme" title="Toggle light/dark">◐</button>
+  </div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast" hidden role="status"><span id="toast-msg"></span><button class="btn primary" id="toast-reload">Reload</button><button class="btn" id="toast-close" aria-label="Dismiss">✕</button></div>
+<footer>Rendered from the Markdown files in this repo · Bob Kopski's <em>Hobby Spectrum Analyzer</em>, Electronics Now, 1996:
+  <a href="https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-09.pdf" target="_blank" rel="noopener">Part 1 ↗</a> ·
+  <a href="https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-10.pdf" target="_blank" rel="noopener">Part 2 ↗</a> ·
+  <a href="https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-11.pdf" target="_blank" rel="noopener">Part 3 ↗</a></footer>
+
+<script>
+/* ---------- Config: add new Markdown docs here (and to PRECACHE in sw.js) ---------- */
+const BOOKMARKS_FILE = 'bookmarks.md';
+const QUEST_TITLES = [
+  'First light: LED and Ohm\'s law', 'Voltage dividers and trimmers', 'Diodes', '5 V bench supply (78L05)',
+  'Capacitors and RC timing', 'Transistor as a switch', 'Two-transistor blinker', 'Schmitt-trigger oscillators',
+  'Common-emitter amplifier', 'Ramp (sweep) generator', 'LM386 audio amplifier', 'CMOS inverters, AM-band transmitter',
+  'Crystal oscillator', '10 MHz comb generator and WWV', 'SA602AN mixer lab', 'WWV receiver', '40 m QRP CW receiver',
+];
+const DOCS = {
+  home:     { file: 'README.md', title: 'About this build', blurb: 'Ray\'s invitation, where to find the 1996 articles, and what is in this repo.', menu: 'Build', icon: '🏠' },
+  concepts: { file: 'concepts.md',   title: 'Concepts',   blurb: 'The ideas behind the analyzer, from Ohm\'s law to the log amplifier: what each one means and where it shows up in the build.' },
+  log:      { file: 'claude-log.md', title: 'Claude Log', blurb: 'Every interaction with Claude in this repo, newest first.', reverse: true },
+  people:   { file: 'log.md',        title: 'Log',        blurb: 'Log written by people, not agents. Newest first.', reverse: true },
+  // menu: '<group>' → listed in the ☰ menu under that heading instead of the tab bar
+  plan:     { file: 'BUILD_PLAN.md',       title: 'Build plan (12 meetings)', blurb: 'Ray\'s build order, tools and test equipment, reading list, and a meeting-by-meeting plan.', menu: 'Build', icon: '🗓️' },
+  parts:    { file: 'PARTS_MANIFEST.md',   title: 'Parts manifest',           blurb: 'Parts for one analyzer, board by board, with modern substitutes for obsolete parts.', menu: 'Build', icon: '📋' },
+  jameco:   { file: 'jameco_parts.md',     title: 'Jameco parts list',        blurb: 'Parts you can order from Jameco, with part numbers, prices and stock as of 2026-12-12.', menu: 'Build', icon: '🛒' },
+  missing:  { file: 'missing_parts.md',    title: 'Parts not at Jameco',      blurb: 'Parts Jameco doesn\'t sell, and where else to get them.', menu: 'Build', icon: '🔎' },
+  quests:   { file: 'beginner_side_quests.md', title: 'Side quests: start here', blurb: 'Small projects built from the Kopski parts, in order. Each teaches one idea you will need for the real boards.', menu: 'Beginner side quests', icon: '🧭' },
+  ...Object.fromEntries(QUEST_TITLES.map((t, i) => [`quest${i + 1}`, {
+    file: `beginner_side_quest_${i + 1}/README.md`, title: `${i + 1}. ${t}`, short: t, n: i + 1, quest: true,
+    blurb: '', menu: 'Beginner side quests',
+  }])),
+};
+const ARTICLES = [   // the 1996 articles, from World Radio History's free archive
+  ['Part 1, Sept 1996 (p. 29): design, schematics, parts', 'https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-09.pdf'],
+  ['Part 2, Oct 1996 (p. 55): construction, board tests', 'https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-10.pdf'],
+  ['Part 3, Nov 1996 (p. 50): cabinet, alignment', 'https://www.worldradiohistory.com/Archive-Radio-Electronics/90s/1996/EN-1996-11.pdf'],
+];
+const HOME_ID = 'home';
+const HOME_URL = 'https://payne.github.io/Kopski2027/';
+const REPO = 'payne/Kopski2027';
+const TABS = [{ id: 'bookmarks', title: 'Bookmarks' }, ...Object.entries(DOCS).filter(([, d]) => !d.menu).map(([id, d]) => ({ id, title: d.title }))];
+const FILE_TO_ID = Object.fromEntries(Object.entries(DOCS).map(([id, d]) => [d.file, id]));
+FILE_TO_ID[BOOKMARKS_FILE] = 'bookmarks';
+
+/* ---------- Helpers ---------- */
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slugify = s => s.toLowerCase().replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*_]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const inline = s => marked.parseInline(s);   // headings may hold links, code, bold
+const textOf = s => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*_]/g, '');
+const cache = {};
+
+async function load(file) {
+  if (!(file in cache)) {
+    cache[file] = fetch(file, { cache: 'no-cache' }).then(r => {
+      if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+      return r.text();
+    });
+    cache[file].catch(() => delete cache[file]);   // let a failed load be retried
+  }
+  return cache[file];
+}
+
+function errorBox(err) {
+  const local = location.protocol === 'file:';
+  return `<div class="error"><strong>Could not load content.</strong><br>${esc(err.message)}<br><br>${
+    local ? 'Browsers block <code>fetch()</code> from <code>file://</code>. Run <code>python -m http.server 8000</code> in the repo and open <code>http://localhost:8000</code>.' : ''}</div>`;
+}
+
+/* Resolve a link written in <file> (relative to that file's folder) to a path from the site root. */
+const resolvePath = (file, href) => decodeURIComponent(new URL(href, 'https://x/' + file).pathname.slice(1));
+
+/* Render Markdown from <file>: fix relative image and link paths, send links to other docs to their page here. */
+function renderMd(md, file = '') {
+  const div = document.createElement('div');
+  div.className = 'md';
+  div.innerHTML = marked.parse(md);
+  div.querySelectorAll('img[src]').forEach(img => {
+    const src = img.getAttribute('src');
+    if (!/^([a-z]+:|\/|#|data:)/i.test(src)) img.src = resolvePath(file, src);
+    img.loading = 'lazy';
+  });
+  div.querySelectorAll('a[href]').forEach(a => {
+    const href = a.getAttribute('href');
+    if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (/^([a-z]+:|\/)/i.test(href)) return;
+    if (href.startsWith('#')) { const id = FILE_TO_ID[file]; if (id) a.href = `#${id}/${href.slice(1)}`; return; }
+    const [path, frag] = href.split('#');
+    const target = resolvePath(file, path);
+    const id = FILE_TO_ID[target];
+    if (id) a.href = `#${id}${frag ? '/' + frag : ''}`;
+    else { a.href = target + (frag ? '#' + frag : ''); a.target = '_blank'; a.rel = 'noopener'; }   // .py, .txt, .svg … served as-is
+  });
+  div.querySelectorAll('table').forEach(t => {
+    const w = document.createElement('div'); w.className = 'table-wrap';
+    t.replaceWith(w); w.appendChild(t);
+  });
+  div.querySelectorAll('pre').forEach(pre => {
+    const btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText).then(() => {
+        btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = 'Copy'), 1200);
+      });
+    });
+    pre.appendChild(btn);
+  });
+  return div;
+}
+
+/* Split a Markdown document into { title, intro, groups:[{title, slug, raw, body, items:[{title, slug, raw}]}] } using ## and ### headings (ignoring code fences). */
+function parseSections(md) {
+  const doc = { title: '', intro: [], groups: [] };
+  let group = null, item = null, inFence = false;
+  for (const line of md.split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+    const h = !inFence && line.match(/^(#{1,3})\s+(.*?)\s*#*\s*$/);
+    if (h && h[1] === '#' && !doc.title && !group) { doc.title = h[2]; continue; }
+    if (h && h[1] === '##') {
+      group = { title: h[2], slug: slugify(h[2]), body: [], items: [] };
+      item = null; doc.groups.push(group); continue;
+    }
+    if (h && h[1] === '###' && group) {
+      item = { title: h[2], slug: `${group.slug}--${slugify(h[2])}`, body: [] };
+      group.items.push(item); continue;
+    }
+    (item ? item.body : group ? group.body : doc.intro).push(line);
+  }
+  const join = a => a.join('\n').trim();
+  doc.intro = join(doc.intro);
+  for (const g of doc.groups) {
+    g.body = join(g.body);
+    for (const it of g.items) { it.body = join(it.body); it.raw = `### ${it.title}\n\n${it.body}`; }
+    g.raw = [`## ${g.title}`, g.body, ...g.items.map(i => i.raw)].filter(Boolean).join('\n\n');
+  }
+  return doc;
+}
+
+const viewerUrl = (file, slug) => `?doc=${encodeURIComponent(file)}${slug ? '&section=' + encodeURIComponent(slug) : ''}`;
+const openLink = (file, slug, label = 'Open') =>
+  `<a class="open" href="${viewerUrl(file, slug)}" target="_blank" rel="noopener" title="Open in new tab">${label} ↗</a>`;
+
+/* ---------- Bookmarks ---------- */
+function parseBookmarks(md) {
+  const rows = md.split('\n').filter(l => l.trim().startsWith('|'));
+  if (rows.length < 2) return [];
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const head = cells(rows[0]).map(h => h.toLowerCase());
+  return rows.slice(2).map(cells).map(c => {
+    const o = Object.fromEntries(head.map((h, i) => [h, c[i] ?? '']));
+    const link = o.url.match(/\((https?:[^)]+)\)/)?.[1] || o.url.replace(/^<|>$/g, '');
+    return {
+      title: o.title.replace(/^\[(.*)\]\(.*\)$/, '$1'), url: link,
+      category: o.category || 'Other',
+      tags: (o.tags || '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean),
+      added: o.added || '', notes: o.notes || '',
+    };
+  }).filter(b => b.url);
+}
+
+const bmState = { q: '', cat: '', tags: new Set(), sort: 'category' };
+
+async function showBookmarks(app) {
+  let list;
+  try { list = parseBookmarks(await load(BOOKMARKS_FILE)); }
+  catch (e) { app.innerHTML = errorBox(e); return; }
+
+  const cats = [...new Set(list.map(b => b.category))].sort();
+  const tags = [...new Set(list.flatMap(b => b.tags))].sort();
+
+  app.innerHTML = `
+    <section class="hero"><h1>Bookmarks</h1><p>Links from <a href="${viewerUrl(BOOKMARKS_FILE)}" target="_blank" rel="noopener">${BOOKMARKS_FILE}</a>. Every card opens in a new tab.</p></section>
+    <div class="toolbar">
+      <input type="search" id="bm-q" placeholder="Filter by title, URL, notes, tag…  ( / )" value="${esc(bmState.q)}">
+      <select id="bm-cat"><option value="">All categories</option>${cats.map(c => `<option ${c === bmState.cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <select id="bm-sort">
+        ${[['category', 'Category'], ['title', 'Title A→Z'], ['title-desc', 'Title Z→A'], ['newest', 'Newest first'], ['oldest', 'Oldest first'], ['host', 'Domain']]
+          .map(([v, l]) => `<option value="${v}" ${v === bmState.sort ? 'selected' : ''}>${l}</option>`).join('')}
+      </select>
+      <span class="count" id="bm-count"></span>
+    </div>
+    <div class="chips" id="bm-tags">${tags.map(t => `<button class="chip ${bmState.tags.has(t) ? 'on' : ''}" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div>
+    <div class="grid" id="bm-grid"></div>`;
+
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  const sorters = {
+    'title': (a, b) => a.title.localeCompare(b.title),
+    'title-desc': (a, b) => b.title.localeCompare(a.title),
+    'category': (a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title),
+    'newest': (a, b) => b.added.localeCompare(a.added) || a.title.localeCompare(b.title),
+    'oldest': (a, b) => a.added.localeCompare(b.added) || a.title.localeCompare(b.title),
+    'host': (a, b) => host(a.url).localeCompare(host(b.url)),
+  };
+
+  const draw = () => {
+    const q = bmState.q.toLowerCase().trim();
+    const shown = list.filter(b =>
+      (!bmState.cat || b.category === bmState.cat) &&
+      (!bmState.tags.size || b.tags.some(t => bmState.tags.has(t))) &&   // any selected tag (OR)
+      (!q || [b.title, b.url, b.notes, b.category, ...b.tags].join(' ').toLowerCase().includes(q))
+    ).sort(sorters[bmState.sort]);
+    $('#bm-count').textContent = `${shown.length} of ${list.length}`;
+    $('#bm-grid').innerHTML = shown.length ? shown.map(b => `
+      <a class="bm" href="${esc(b.url)}" target="_blank" rel="noopener">
+        <div class="top"><span class="title">${esc(b.title)}</span><span class="ext">↗</span></div>
+        <div class="host">${esc(host(b.url))}</div>
+        ${b.notes ? `<div class="notes">${esc(b.notes).replace(/`([^`]+)`/g, '<code>$1</code>')}</div>` : ''}
+        <div class="meta"><span class="cat">${esc(b.category)}</span>${b.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}
+          ${b.added ? `<span class="date">${esc(b.added)}</span>` : ''}</div>
+      </a>`).join('') : '<div class="empty">No bookmarks match.</div>';
+  };
+
+  $('#bm-q').addEventListener('input', e => { bmState.q = e.target.value; draw(); });
+  $('#bm-cat').addEventListener('change', e => { bmState.cat = e.target.value; draw(); });
+  $('#bm-sort').addEventListener('change', e => { bmState.sort = e.target.value; draw(); });
+  $('#bm-tags').addEventListener('click', e => {
+    const t = e.target.closest('.chip')?.dataset.tag; if (!t) return;
+    bmState.tags.has(t) ? bmState.tags.delete(t) : bmState.tags.add(t);
+    e.target.classList.toggle('on'); draw();
+    // Shareable URL: #bookmarks/tags/a,b (replaceState: no hashchange, no re-render)
+    const tags = [...bmState.tags].sort().map(encodeURIComponent).join(',');
+    history.replaceState(null, '', tags ? `#bookmarks/tags/${tags}` : '#bookmarks');
+  });
+  draw();
+}
+
+/* ---------- Side-quest progress, saved in localStorage "quests:done" = { quest3: "2026-12-14", … } ---------- */
+const QUEST_IDS = Object.keys(DOCS).filter(id => DOCS[id].quest);
+const questsDone = () => { try { return JSON.parse(localStorage.getItem('quests:done')) || {}; } catch { return {}; } };
+function setQuestDone(id, on) {
+  const d = questsDone();
+  if (on) d[id] = new Date().toISOString().slice(0, 10); else delete d[id];
+  localStorage.setItem('quests:done', JSON.stringify(d));
+}
+function questBar(id) {
+  const done = questsDone(), n = QUEST_IDS.filter(q => done[q]).length;
+  const meter = `<div class="meter" title="${n} of ${QUEST_IDS.length} side quests done"><span style="width:${100 * n / QUEST_IDS.length}%"></span></div>
+    <span class="muted">${n} of ${QUEST_IDS.length} done</span>`;
+  if (id === 'quests') return `<div class="quest-bar">${meter}${n ? '<button class="btn" id="quest-reset">Reset progress</button>' : ''}<span class="nav"><a class="btn primary" href="#${QUEST_IDS.find(q => !done[q]) || 'quest1'}">${n ? 'Next quest →' : 'Start quest 1 →'}</a></span></div>`;
+  const c = DOCS[id], prev = QUEST_IDS[c.n - 2], next = QUEST_IDS[c.n];
+  return `<div class="quest-bar ${done[id] ? 'done' : ''}" id="quest-bar">
+    <label><input type="checkbox" id="quest-done" ${done[id] ? 'checked' : ''}> ${done[id] ? `Done on ${done[id]}` : 'I finished this quest'}</label>
+    ${meter}
+    <span class="nav">${prev ? `<a class="btn" href="#${prev}">← ${DOCS[prev].n}</a>` : ''}<a class="btn" href="#quests">All</a>${next ? `<a class="btn" href="#${next}">${DOCS[next].n} →</a>` : ''}</span>
+  </div>`;
+}
+
+/* ---------- Section docs (concepts, logs, build plan, side quests, …) ---------- */
+const docQuery = {};
+
+async function showDoc(app, id, jump) {
+  const cfg = DOCS[id];
+  let doc;
+  try { doc = parseSections(await load(cfg.file)); }
+  catch (e) { app.innerHTML = errorBox(e); return; }
+  if (cfg.reverse) doc.groups.reverse();   // logs: most recent entry first
+  const title = doc.title || cfg.title;
+  document.title = `${textOf(title)} · Kopski HSA`;
+
+  app.innerHTML = `
+    <section class="hero"><h1>${inline(title)}</h1><p>${esc(cfg.blurb)} ${openLink(cfg.file, '', 'Whole file')}</p></section>
+    ${cfg.quest || id === 'quests' ? questBar(id) : ''}
+    ${doc.groups.length > 2 ? `<div class="toolbar">
+      <input type="search" id="doc-q" placeholder="Search ${esc(cfg.short || cfg.title).toLowerCase()}…  ( / )" value="${esc(docQuery[id] || '')}">
+      <select id="doc-jump"><option value="">Jump to section…</option>${doc.groups.map(g => `<option value="${g.slug}">${esc(textOf(g.title))}</option>`).join('')}</select>
+      <button class="icon-btn" id="expand">Expand all</button>
+      <span class="count" id="doc-count"></span>
+    </div>` : ''}
+    <div id="doc-intro" class="intro"></div>
+    <div id="doc-body"></div>`;
+
+  if (doc.intro) $('#doc-intro').appendChild(renderMd(doc.intro, cfg.file));
+  const body = $('#doc-body');
+  const entries = [];   // { el, text, children }
+
+  if (!doc.groups.length && !doc.intro) body.innerHTML = '<div class="empty">Nothing here yet.</div>';
+  for (const g of doc.groups) {
+    const sec = document.createElement('section');
+    sec.className = 'group'; sec.id = 's-' + g.slug;
+    sec.innerHTML = `<div class="group-head"><h2>${inline(g.title)}</h2>${openLink(cfg.file, g.slug)}</div>`;
+    if (g.body) sec.appendChild(renderMd(g.body, cfg.file));
+    const gEntry = { el: sec, text: (g.title + '\n' + g.body).toLowerCase(), children: [] };
+    for (const it of g.items) {
+      const d = document.createElement('details');
+      d.className = 'card'; d.id = 's-' + it.slug;
+      if (cfg.quest || cfg.reverse) d.open = true;   // quest steps and log entries are short: show them
+      d.innerHTML = `<summary><span>${inline(it.title)}</span>${openLink(cfg.file, it.slug)}</summary>`;
+      d.querySelectorAll('summary a').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
+      const cb = renderMd(it.body, cfg.file); cb.classList.add('card-body'); d.appendChild(cb);
+      sec.appendChild(d);
+      gEntry.children.push({ el: d, text: (it.title + '\n' + it.body).toLowerCase() });
+    }
+    entries.push(gEntry); body.appendChild(sec);
+  }
+
+  if ($('#doc-q')) {
+    const filter = () => {
+      const q = (docQuery[id] = $('#doc-q').value).toLowerCase().trim();
+      let n = 0, total = 0;
+      for (const g of entries) {
+        const gHit = !q || g.text.includes(q);
+        let any = false;
+        for (const c of g.children) {
+          total++;
+          const hit = !q || gHit || c.text.includes(q);
+          c.el.hidden = !hit; if (hit) { any = true; n++; }
+          if (q) c.el.open = c.text.includes(q);
+        }
+        if (!g.children.length) { total++; if (gHit) n++; }
+        g.el.hidden = !(gHit || any);
+      }
+      $('#doc-count').textContent = q ? `${n} of ${total} match` : `${total} items`;
+    };
+    $('#doc-q').addEventListener('input', filter);
+    $('#doc-jump').addEventListener('change', e => { if (e.target.value) document.getElementById('s-' + e.target.value)?.scrollIntoView({ behavior: 'smooth' }); e.target.value = ''; });
+    $('#expand').addEventListener('click', e => {
+      const open = e.target.textContent === 'Expand all';
+      body.querySelectorAll('details.card:not([hidden])').forEach(d => (d.open = open));
+      e.target.textContent = open ? 'Collapse all' : 'Expand all';
+    });
+    filter();
+  }
+
+  $('#quest-done')?.addEventListener('change', e => { setQuestDone(id, e.target.checked); showDoc(app, id); drawBurger(id); });
+  $('#quest-reset')?.addEventListener('click', e => {
+    if (e.target.dataset.armed) { localStorage.removeItem('quests:done'); showDoc(app, id); drawBurger(id); return; }
+    e.target.dataset.armed = 1; e.target.textContent = 'Click again to clear every Done box';
+    setTimeout(() => { delete e.target.dataset.armed; e.target.textContent = 'Reset progress'; }, 3000);
+  });
+
+  if (jump) {   // #doc/section-slug: open and scroll to that section
+    const el = document.getElementById('s-' + jump) || document.getElementById('s-' + slugify(jump))
+      || [...body.querySelectorAll('[id^="s-"]')].find(x => x.id.endsWith('--' + jump));
+    if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView(); }
+  } else scrollTo(0, 0);
+}
+
+/* ---------- Stand-alone viewer: ?doc=file.md[&section=slug] (opened in new tabs) ---------- */
+async function showViewer(app, file, slug) {
+  document.querySelector('nav').hidden = true;
+  if (!FILE_TO_ID[file]) { app.innerHTML = errorBox(new Error(`Unknown document: ${file}`)); return; }
+  let md;
+  try { md = await load(file); } catch (e) { app.innerHTML = errorBox(e); return; }
+  let out = md, label = file;
+  if (slug) {
+    const doc = parseSections(md);
+    const hit = doc.groups.find(g => g.slug === slug) || doc.groups.flatMap(g => g.items.map(i => ({ ...i, parent: g }))).find(i => i.slug === slug);
+    if (hit) { out = hit.raw; label = hit.parent ? `${file} › ${textOf(hit.parent.title)} › ${textOf(hit.title)}` : `${file} › ${textOf(hit.title)}`; }
+    else out = `> Section \`${slug}\` not found, so this is the whole file.\n\n` + md;
+  } else if (DOCS[FILE_TO_ID[file]]?.reverse) {
+    const doc = parseSections(md);   // logs: most recent entry first
+    out = [doc.title && `# ${doc.title}`, doc.intro, ...doc.groups.reverse().map(g => g.raw)].filter(Boolean).join('\n\n');
+  }
+  document.title = `${label} · Kopski HSA`;
+  app.innerHTML = `<div class="viewer"><div class="crumbs"><a href="./">← All notes</a> · ${esc(label)}</div></div>`;
+  $('.viewer').appendChild(renderMd(out, file));
+}
+
+/* ---------- Shell: tabs, routing, theme ---------- */
+const app = $('#app');
+const baseTitle = document.title;
+function route() {
+  document.title = baseTitle;
+  const [id, ...rest] = (location.hash.slice(1) || HOME_ID).split('/');
+  const tab = id === 'bookmarks' || DOCS[id] ? id : HOME_ID;
+  drawBurger(tab);
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === tab));
+  if (tab === 'bookmarks') {
+    bmState.tags = new Set(rest[0] === 'tags' && rest[1] ? rest[1].split(',').map(t => decodeURIComponent(t).toLowerCase()).filter(Boolean) : []);
+    showBookmarks(app);
+  } else showDoc(app, tab, rest.length ? decodeURIComponent(rest.join('/')) : '');
+}
+
+/* ☰ menu: docs with menu: '<group>', grouped, then the 1996 articles */
+function drawBurger(current) {
+  const done = questsDone(), groups = {};
+  for (const [id, d] of Object.entries(DOCS)) if (d.menu) (groups[d.menu] ||= []).push(id);
+  const nDone = QUEST_IDS.filter(q => done[q]).length;
+  $('#burger-menu').innerHTML = Object.entries(groups).map(([label, ids]) =>
+    `<div class="label">${esc(label)}</div>` + ids.map(id => {
+      const d = DOCS[id];
+      const right = d.quest ? (done[id] ? '<span class="tick" title="Done">✓</span>' : '') : id === 'quests' ? `<span class="prog">${nDone}/${QUEST_IDS.length}</span>` : '';
+      return `<a role="menuitem" href="#${id}" ${id === current ? 'aria-current="page"' : ''}>${d.icon || '🔧'} ${esc(d.title)}${right}</a>`;
+    }).join('')
+  ).join('') + '<div class="label">The 1996 articles (PDF)</div>' +
+    ARTICLES.map(([t, u]) => `<a role="menuitem" href="${u}" target="_blank" rel="noopener">📄 ${esc(t)} ↗</a>`).join('');
+}
+const closeBurger = () => { const m = $('#burger-menu'); if (!m.hidden) { m.hidden = true; $('#burger').setAttribute('aria-expanded', 'false'); } };
+$('#burger').addEventListener('click', e => {
+  e.stopPropagation();
+  const m = $('#burger-menu'); m.hidden = !m.hidden; $('#burger').setAttribute('aria-expanded', !m.hidden);
+  if (!m.hidden) (m.querySelector('[aria-current]') || m.querySelector('a'))?.focus();
+});
+$('#burger-menu').addEventListener('click', e => { if (e.target.closest('a')) closeBurger(); });
+document.addEventListener('click', e => { if (!e.target.closest('#burger-wrap')) closeBurger(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBurger(); });
+
+$('#tabs').innerHTML = TABS.map(t => `<button role="tab" data-id="${t.id}">${esc(t.title)}</button>`).join('');
+$('#tabs').addEventListener('click', e => { const id = e.target.dataset.id; if (id) location.hash = id; });
+
+const setTheme = t => { document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); };
+setTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+$('#theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+    const s = $('input[type="search"]'); if (s) { e.preventDefault(); s.focus(); }
+  }
+});
+
+/* ---------- Brand: click → main page; build time (Central) + short commit hash ---------- */
+$('.brand').addEventListener('click', e => {
+  if (!e.target.closest('a, .build')) location.href = location.hostname.endsWith('github.io') ? HOME_URL : location.pathname;
+});
+const fmtCentral = d => d.toLocaleString('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'short', day: 'numeric',
+  hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+let shownSha = null;   // commit this page was loaded with
+/* The deploy workflow writes version.json = { sha, date (commit time), built (deploy time) }. It works for a
+   private repo too. Without it (e.g. a local preview) fall back to the GitHub API, which only sees public repos. */
+async function latestCommit() {
+  let c = null;
+  try {
+    const r = await fetch('version.json', { cache: 'no-store' });
+    if (r.ok) c = await r.json();
+  } catch {}
+  if (!c?.sha) {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/commits/main`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j = await r.json(); c = { sha: j.sha, date: j.commit.committer.date };
+  }
+  c.at = Date.now();
+  localStorage.setItem('lastCommit', JSON.stringify(c));
+  return c;
+}
+async function showBuild() {
+  let c = JSON.parse(localStorage.getItem('lastCommit') || 'null');
+  if (navigator.onLine && !(c?.at > Date.now() - 6e4)) { try { c = await latestCommit(); } catch {} }
+  shownSha = c?.sha || null;
+  const built = c && new Date(c.built || c.date);
+  const parts = [];
+  if (built) parts.push(`<span title="Last build (commit ${c.date ? esc(fmtCentral(new Date(c.date))) : '?'})">${esc(fmtCentral(built))}</span>`);
+  parts.push(`<button class="sha-btn" id="sha" aria-haspopup="menu" aria-expanded="false" title="Menu: reload, floating header, updates">${c ? c.sha.slice(0, 7) : 'menu'}</button>`);
+  if (!navigator.onLine) parts.push('<span class="offline-badge" title="No Internet: showing the copy saved in this browser">offline</span>');
+  $('#build').innerHTML = parts.join(' · ') + `
+    <div class="menu" id="menu" role="menu" hidden>
+      ${c ? `<a role="menuitem" href="https://github.com/${REPO}/commit/${c.sha}" target="_blank" rel="noopener">↗ View commit ${c.sha.slice(0, 7)} on GitHub</a>` : ''}
+      <button role="menuitem" data-act="reload" title="Download a fresh copy of every page and file, then reload">⟳ Full reload</button>
+      <button role="menuitemcheckbox" data-act="float" aria-checked="${!document.documentElement.classList.contains('static-header')}">📌 Floating header<span class="sw"></span></button>
+      <button role="menuitem" data-act="check">↻ Check for updates</button>
+      <div class="status" id="menu-status"></div>
+    </div>`;
+}
+const menuStatus = t => { const el = $('#menu-status'); if (el) el.textContent = t; };
+function setMenuStatus() {
+  const sw = navigator.serviceWorker?.controller ? 'Works offline' : 'Offline copy not ready yet';
+  menuStatus(`${navigator.onLine ? 'Online' : 'Offline'} · ${sw}${lastCheck ? ` · checked ${new Date(lastCheck).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}`);
+}
+$('#build').addEventListener('click', e => {
+  e.stopPropagation();
+  const menu = $('#menu'), btn = $('#sha'); if (!menu) return;
+  if (e.target.closest('#sha')) {
+    menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', !menu.hidden); setMenuStatus(); return;
+  }
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'float') {
+    const off = document.documentElement.classList.toggle('static-header');
+    localStorage.setItem('floatingHeader', off ? 'off' : 'on');
+    e.target.closest('[data-act]').setAttribute('aria-checked', !off);
+  }
+  if (act === 'reload') fullReload();
+  if (act === 'check') checkForUpdates(true);
+});
+const closeMenu = () => { const m = $('#menu'); if (m && !m.hidden) { m.hidden = true; $('#sha').setAttribute('aria-expanded', 'false'); } };
+document.addEventListener('click', e => { if (!e.target.closest('#build')) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ---------- PWA: offline service worker + automatic update checks ---------- */
+async function fullReload() {
+  menuStatus('Reloading…');
+  if (navigator.onLine) {   // offline, keep the cached copy: it is all there is
+    sessionStorage.clear(); localStorage.removeItem('lastCommit');
+    try {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      await reg?.update();
+      reg?.waiting?.postMessage('skipWaiting');
+      // ask the service worker to drop its cache and download everything again
+      const sw = navigator.serviceWorker?.controller;
+      if (sw) await new Promise(res => { const ch = new MessageChannel(); ch.port1.onmessage = res; sw.postMessage('refresh', [ch.port2]); setTimeout(res, 15000); });
+    } catch {}
+  }
+  location.reload();
+}
+const toast = msg => { $('#toast-msg').textContent = msg; $('#toast').hidden = false; };
+$('#toast-reload').addEventListener('click', fullReload);
+$('#toast-close').addEventListener('click', () => { $('#toast').hidden = true; });
+
+let lastCheck = 0;
+async function checkForUpdates(manual = false) {
+  if (!navigator.onLine) { if (manual) menuStatus('Offline: will check when the Internet is back'); return; }
+  if (!manual && Date.now() - lastCheck < 6e4) return;   // at most once a minute on its own
+  lastCheck = Date.now();
+  if (manual) menuStatus('Checking…');
+  navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => {});
+  try {
+    const c = await latestCommit();
+    if (shownSha && c.sha !== shownSha) toast(`A newer version is available (${c.sha.slice(0, 7)}).`);
+    else if (manual) menuStatus(`Up to date · ${c.sha.slice(0, 7)}`);
+  } catch (err) { if (manual) menuStatus(`Could not check: ${err.message}`); }
+}
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  const hadWorker = !!navigator.serviceWorker.controller;   // false on the very first visit: nothing to update then
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      w?.addEventListener('statechange', () => { if (w.state === 'activated' && hadWorker) toast('The offline copy was updated.'); });
+    });
+  }).catch(() => {});
+}
+addEventListener('online', () => { showBuild().then(() => checkForUpdates()); });
+addEventListener('offline', () => showBuild());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdates(); });
+setInterval(() => { if (!document.hidden) checkForUpdates(); }, 5 * 6e4);
+showBuild().then(() => { lastCheck = Date.now(); });
+
+const params = new URLSearchParams(location.search);
+if (params.get('doc')) showViewer(app, params.get('doc'), params.get('section'));
+else { addEventListener('hashchange', route); route(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Publishes the site to GitHub Pages on every push to main.
+# Settings → Pages → Build and deployment → Source must be "GitHub Actions".
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the site folder
+        run: |
+          mkdir _site
+          # Everything except git files, Python caches, the 1996 magazine PDFs (the site links to
+          # World Radio History's copies instead) and files holding club members' email addresses.
+          rsync -a --exclude='.git' --exclude='.github' --exclude='__pycache__' --exclude='_site' --exclude='*.pdf' \
+            --exclude='*.csv' --exclude='NOTES_*.md' ./ _site/
+          # version.json: the page shows this hash and time, and checks it to offer "Reload" after a new deploy
+          printf '{"sha":"%s","date":"%s","built":"%s"}\n' \
+            "$GITHUB_SHA" "$(git log -1 --format=%cI)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/version.json
+          # a new service-worker version on every deploy, so installed copies refresh their offline cache
+          sed -i "s/__BUILD__/${GITHUB_SHA::7}/" _site/sw.js
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

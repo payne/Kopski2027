@@ -27,6 +27,8 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--sans); }
   a { color: var(--link); text-decoration: none; }
+  .md li.hit { animation: hit 2.4s ease-out; border-radius: 6px; }
+  @keyframes hit { 0%, 40% { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); } 100% { background: transparent; box-shadow: none; } }
   a:hover { text-decoration: underline; }
 
   header {
@@ -358,6 +360,7 @@ function errorBox(err) {
 }
 
 /* Resolve a link written in <file> (relative to that file's folder) to a path from the site root. */
+const BIBLIO_FILE = 'bibliography.md';
 const resolvePath = (file, href) => decodeURIComponent(new URL(href, 'https://x/' + file).pathname.slice(1));
 
 /* Render Markdown from <file>: fix relative image and link paths, send links to other docs to their page here. */
@@ -379,6 +382,10 @@ function renderMd(md, file = '') {
     const id = FILE_TO_ID[target];
     if (id) a.href = `#${id}${frag ? '/' + frag : ''}`;
     else { a.href = target + (frag ? '#' + frag : ''); a.target = '_blank'; a.rel = 'noopener'; }   // .py, .txt, .svg … served as-is
+  });
+  if (file === BIBLIO_FILE) div.querySelectorAll('li').forEach(li => {   // anchor each entry by its bold short name: bibliography.md#laoe
+    const b = li.firstElementChild;
+    if (b && /^(STRONG|EM)$/.test(b.tagName) && li.firstChild === b) li.id ||= 's-' + slugify(b.textContent);
   });
   div.querySelectorAll('table').forEach(t => {
     const w = document.createElement('div'); w.className = 'table-wrap';
@@ -623,7 +630,12 @@ async function showDoc(app, id, jump) {
   if (jump) {   // #doc/section-slug: open and scroll to that section
     const el = document.getElementById('s-' + jump) || document.getElementById('s-' + slugify(jump))
       || [...body.querySelectorAll('[id^="s-"]')].find(x => x.id.endsWith('--' + slugify(jump)));
-    if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView(); return true; }
+    if (el) {
+      if (el.tagName === 'DETAILS') el.open = true;
+      el.scrollIntoView({ block: el.tagName === 'LI' ? 'center' : 'start' });
+      if (el.tagName === 'LI') { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }   // flash the cited entry
+      return true;
+    }
   }
   return false;
 }

@@ -132,10 +132,10 @@ If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, 
 
 ## References
 
-* **AoE3** Chapter 1: capacitors, RC circuits, "V(t) = V(1 − e^(−t/RC))", and differentiators/integrators.
-* **LAoE** Chapter 2 (RC circuits).
-* SparkFun: Capacitors: https://learn.sparkfun.com/tutorials/capacitors
-* All About Circuits: Capacitor transient response: https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/capacitor-transient-response/
-* All About Circuits: Voltage and current calculations (RC): https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/voltage-current-calculations/
-* YouTube: Afrotechmods capacitors: https://www.youtube.com/results?search_query=afrotechmods+capacitors
-* YouTube: W2AEW RC time constant: https://www.youtube.com/results?search_query=w2aew+rc+time+constant
+* [**AoE3**](../bibliography.md#aoe3) Chapter 1: capacitors, RC circuits, "V(t) = V(1 − e^(−t/RC))", and differentiators/integrators.
+* [**LAoE**](../bibliography.md#laoe) Chapter 2 (RC circuits).
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Capacitors: https://learn.sparkfun.com/tutorials/capacitors
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Capacitor transient response: https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/capacitor-transient-response/
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Voltage and current calculations (RC): https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/voltage-current-calculations/
+* YouTube: [Afrotechmods](../bibliography.md#afrotechmods) capacitors: https://www.youtube.com/results?search_query=afrotechmods+capacitors
+* YouTube: [W2AEW](../bibliography.md#w2aew) RC time constant: https://www.youtube.com/results?search_query=w2aew+rc+time+constant

@@ -144,12 +144,12 @@ If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, 
 
 ## References
 
-* **AoE3** Chapter 2 (Bipolar Transistors): transistor current sources, and the ramp generator made from a current
+* [**AoE3**](../bibliography.md#aoe3) Chapter 2 (Bipolar Transistors): transistor current sources, and the ramp generator made from a current
   source and a capacitor. Chapter 7: sawtooth and relaxation oscillators.
-* **LAoE** Chapter 5 (Transistors II): current sources.
-* All About Circuits experiment: Current mirror (a related current source): https://www.allaboutcircuits.com/textbook/experiments/chpt-5/current-mirror/
-* 2N3906 datasheet: https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf
-* TI CD40106B datasheet: https://www.ti.com/lit/ds/symlink/cd40106b.pdf
-* YouTube: W2AEW current sources: https://www.youtube.com/results?search_query=w2aew+current+source
+* [**LAoE**](../bibliography.md#laoe) Chapter 5 (Transistors II): current sources.
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook) experiment: Current mirror (a related current source): https://www.allaboutcircuits.com/textbook/experiments/chpt-5/current-mirror/
+* [2N3906 datasheet](../bibliography.md#2n3906): https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf
+* [TI CD40106B datasheet](../bibliography.md#cd40106b): https://www.ti.com/lit/ds/symlink/cd40106b.pdf
+* YouTube: [W2AEW](../bibliography.md#w2aew) current sources: https://www.youtube.com/results?search_query=w2aew+current+source
 * YouTube: sawtooth generator with a constant current source: https://www.youtube.com/results?search_query=constant+current+sawtooth+generator+transistor
-* Kopski Part 1 (sweep generator): `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`
+* [Kopski Part 1](../bibliography.md#kopski-part-1) (sweep generator): `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`

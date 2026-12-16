@@ -120,17 +120,17 @@ off with a hot solder blob) before soldering.
 
 ## References
 
-* NXP SA602A datasheet (Rev. 3, Fig. 6 oscillator circuits): https://www.eg.bucknell.edu/~dkelley/eceg497/Datasheet_SA602A.pdf
-* G3OOU, direct conversion receiver (NE602 starting values and layout advice): https://qsl.net/g3oou/dcreceiver.html
-* Toroid calculator and core data: https://toroids.info/
-* Toroid cores, crystals and small parts for hams: https://kitsandparts.com/
-* QRP ARCI (7.030 MHz QRP calling frequency, QRP operating events): https://www.qrparci.org/
-* ARRL band plan: https://www.arrl.org/band-plan ; getting licensed: https://www.arrl.org/getting-licensed
-* **Experimental Methods in RF Design** (ARRL): oscillators, VXOs, direct-conversion receivers, winding toroids:
+* [NXP SA602A datasheet](../bibliography.md#sa602a) (Rev. 3, Fig. 6 oscillator circuits): https://www.eg.bucknell.edu/~dkelley/eceg497/Datasheet_SA602A.pdf
+* [G3OOU](../bibliography.md#g3oou), direct conversion receiver (NE602 starting values and layout advice): https://qsl.net/g3oou/dcreceiver.html
+* [Toroid calculator and core data](../bibliography.md#toroids-info): https://toroids.info/
+* [Toroid cores, crystals and small parts for hams](../bibliography.md#kits-and-parts): https://kitsandparts.com/
+* [QRP ARCI](../bibliography.md#qrp-arci) (7.030 MHz QRP calling frequency, QRP operating events): https://www.qrparci.org/
+* [ARRL band plan](../bibliography.md#arrl-band-plan): https://www.arrl.org/band-plan ; getting licensed: https://www.arrl.org/getting-licensed
+* [**Experimental Methods in RF Design**](../bibliography.md#experimental-methods-in-rf-design) (ARRL): oscillators, VXOs, direct-conversion receivers, winding toroids:
   https://www.arrl.org/shop/Experimental-Methods-in-RF-Design/
-* **ARRL Handbook**, oscillators and receivers chapters: https://www.arrl.org/arrl-handbook-reference
-* **AoE3** Chapter 7 (crystal oscillators); Chapter 1 (LC resonance and tuned circuits).
-* SolderSmoke blog: https://soldersmoke.blogspot.com/
-* YouTube: Charlie Morris ZL2CTM (SA612 receivers, VXOs): https://www.youtube.com/@CharlieMorrisZL2CTM
-* YouTube: W2AEW, winding toroids and LC resonance: https://www.youtube.com/results?search_query=w2aew+toroid+inductor
+* [**ARRL Handbook**](../bibliography.md#arrl-handbook), oscillators and receivers chapters: https://www.arrl.org/arrl-handbook-reference
+* [**AoE3**](../bibliography.md#aoe3) Chapter 7 (crystal oscillators); Chapter 1 (LC resonance and tuned circuits).
+* [SolderSmoke blog](../bibliography.md#soldersmoke): https://soldersmoke.blogspot.com/
+* YouTube: [Charlie Morris ZL2CTM](../bibliography.md#charlie-morris-zl2ctm) (SA612 receivers, VXOs): https://www.youtube.com/@CharlieMorrisZL2CTM
+* YouTube: [W2AEW](../bibliography.md#w2aew), winding toroids and LC resonance: https://www.youtube.com/results?search_query=w2aew+toroid+inductor
 * YouTube: 40 m direct-conversion receiver builds: https://www.youtube.com/results?search_query=40m+direct+conversion+receiver+sa612+lm386

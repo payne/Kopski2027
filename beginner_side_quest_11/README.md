@@ -131,8 +131,8 @@ analyzer's log amp (Board 4).
 
 ## References
 
-* TI LM386 datasheet (typical applications, gain settings): https://www.ti.com/lit/ds/symlink/lm386.pdf
-* **AoE3** Chapter 2: push-pull output stages (what's inside the LM386); Chapter 1 for coupling capacitors.
-* **ARRL Handbook**, audio amplifier and receiver chapters: https://www.arrl.org/arrl-handbook-reference
+* [TI LM386 datasheet](../bibliography.md#lm386) (typical applications, gain settings): https://www.ti.com/lit/ds/symlink/lm386.pdf
+* [**AoE3**](../bibliography.md#aoe3) Chapter 2: push-pull output stages (what's inside the LM386); Chapter 1 for coupling capacitors.
+* [**ARRL Handbook**](../bibliography.md#arrl-handbook), audio amplifier and receiver chapters: https://www.arrl.org/arrl-handbook-reference
 * YouTube: LM386 build and explanation: https://www.youtube.com/results?search_query=lm386+audio+amplifier+explained
-* YouTube: GreatScott! audio amplifiers: https://www.youtube.com/results?search_query=greatscott+audio+amplifier+lm386
+* YouTube: [GreatScott!](../bibliography.md#greatscott) audio amplifiers: https://www.youtube.com/results?search_query=greatscott+audio+amplifier+lm386

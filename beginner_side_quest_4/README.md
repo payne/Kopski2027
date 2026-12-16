@@ -128,12 +128,12 @@ The capacitors keep it stable: without them a regulator can oscillate. Put them 
 
 ## References
 
-* **AoE3** Chapter 9 (Voltage Regulation and Power Conversion): three-terminal regulators and why they need bypass capacitors.
+* [**AoE3**](../bibliography.md#aoe3) Chapter 9 (Voltage Regulation and Power Conversion): three-terminal regulators and why they need bypass capacitors.
   Appendix L (workbench tools) for soldering equipment.
-* ST L78L datasheet (pinout, recommended 0.33 µF input / 0.1 µF output): https://www.st.com/resource/en/datasheet/l78l.pdf
-* Adafruit Guide to Excellent Soldering: https://learn.adafruit.com/adafruit-guide-excellent-soldering
-* SparkFun: How to solder, through-hole: https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering
-* SparkFun: Working with wire: https://learn.sparkfun.com/tutorials/working-with-wire
-* YouTube: EEVblog soldering tutorial (three parts): https://www.youtube.com/results?search_query=eevblog+soldering+tutorial
-* YouTube: GreatScott! linear regulators: https://www.youtube.com/results?search_query=greatscott+linear+voltage+regulator
-* Kopski Part 1, Board 1 schematic (in this folder's parent): `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`
+* [ST L78L datasheet](../bibliography.md#78l05) (pinout, recommended 0.33 µF input / 0.1 µF output): https://www.st.com/resource/en/datasheet/l78l.pdf
+* [Adafruit Guide to Excellent Soldering](../bibliography.md#adafruit): https://learn.adafruit.com/adafruit-guide-excellent-soldering
+* [SparkFun](../bibliography.md#sparkfun-tutorials): How to solder, through-hole: https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Working with wire: https://learn.sparkfun.com/tutorials/working-with-wire
+* YouTube: [EEVblog](../bibliography.md#eevblog) soldering tutorial (three parts): https://www.youtube.com/results?search_query=eevblog+soldering+tutorial
+* YouTube: [GreatScott!](../bibliography.md#greatscott) linear regulators: https://www.youtube.com/results?search_query=greatscott+linear+voltage+regulator
+* [Kopski Part 1](../bibliography.md#kopski-part-1), Board 1 schematic (in this folder's parent): `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`

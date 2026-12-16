@@ -53,6 +53,12 @@ short names in **bold**. For quick links to datasheets, videos, tools and parts 
 - **NIST WWV**. National Institute of Standards and Technology, "Radio Station WWV": the time and frequency station used
   as a reference in Side quests 14 and 16.
   [nist.gov](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv)
+- **ARRL band plan**. American Radio Relay League: which parts of each ham band are used for what, and how to get
+  licensed. [Band plan](https://www.arrl.org/band-plan) · [Getting licensed](https://www.arrl.org/getting-licensed)
+- **QRP ARCI**. QRP Amateur Radio Club International: low-power ham radio, the 7.030 MHz QRP calling frequency and
+  operating events. [qrparci.org](https://www.qrparci.org/)
+- **SolderSmoke**. Bill Meara's blog and podcast about homebrew radio, with many SA602 projects.
+  [soldersmoke.blogspot.com](https://soldersmoke.blogspot.com/)
 
 ## Datasheets
 
@@ -64,17 +70,31 @@ short names in **bold**. For quick links to datasheets, videos, tools and parts 
 - **78L05**. STMicroelectronics, *L78L Series Positive Voltage Regulators*. [st.com](https://www.st.com/resource/en/datasheet/l78l.pdf)
 - **2N3904**. onsemi, *2N3903, 2N3904 General Purpose Transistors (NPN)*. [onsemi.com](https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf)
 - **2N3906**. onsemi, *2N3906 General Purpose Transistor (PNP)*. [onsemi.com](https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf)
+- **Bourns 3362**. Bourns, *3362 1/4" Square Single-Turn Trimpot*: the trimmer potentiometer in Side quest 2.
+  Search "3362" at [bourns.com](https://www.bourns.com/)
 - **1N4148**. onsemi, *1N914, 1N4148 Small Signal Diodes*. [onsemi.com](https://www.onsemi.com/pdf/datasheet/1n914-d.pdf)
 
 ## Tutorials and videos
 
 - **SparkFun tutorials**. Beginner guides to multimeters, breadboards, soldering and common parts.
   [learn.sparkfun.com](https://learn.sparkfun.com/tutorials)
-- **Adafruit**. *Adafruit Guide to Excellent Soldering*. [learn.adafruit.com](https://learn.adafruit.com/adafruit-guide-excellent-soldering)
+- **Adafruit**. Learning guides: *Adafruit Guide to Excellent Soldering*
+  ([learn.adafruit.com](https://learn.adafruit.com/adafruit-guide-excellent-soldering)) and *Multimeters*
+  ([learn.adafruit.com](https://learn.adafruit.com/multimeters)).
 - **W2AEW** (Alan Wolke). YouTube videos on oscilloscopes, spectrum analyzers and RF basics.
   [youtube.com/@w2aew](https://www.youtube.com/@w2aew)
 - **Charlie Morris, ZL2CTM**. YouTube videos building receivers and transceivers step by step.
   [youtube.com/@CharlieMorrisZL2CTM](https://www.youtube.com/@CharlieMorrisZL2CTM)
+- **Afrotechmods**. YouTube: short beginner videos on parts (resistors, capacitors, diodes, potentiometers).
+  [youtube.com/@Afrotechmods](https://www.youtube.com/@Afrotechmods)
+- **EEVblog** (Dave Jones). YouTube: electronics engineering, with good multimeter and soldering tutorials.
+  [youtube.com/@EEVblog](https://www.youtube.com/@EEVblog)
+- **GreatScott!** YouTube: the "Electronic Basics" series (transistors, regulators, amplifiers).
+  [youtube.com/@greatscottlab](https://www.youtube.com/@greatscottlab)
+- **Ben Eater**. YouTube: clear, slow explanations of digital logic and clocks, built on breadboards.
+  [youtube.com/@BenEater](https://www.youtube.com/@BenEater)
+- **Ham Radio Crash Course**. YouTube: ham-radio how-tos, including setting up an SDR.
+  [youtube.com/@HamRadioCrashCourse](https://www.youtube.com/@HamRadioCrashCourse)
 
 ## Tools
 
@@ -83,4 +103,6 @@ short names in **bold**. For quick links to datasheets, videos, tools and parts 
 - **schemdraw**. Python package used to draw the side-quest schematics. [schemdraw.readthedocs.io](https://schemdraw.readthedocs.io/)
 - **Fritzing**. Breadboard-layout tool. [fritzing.org](https://fritzing.org)
 - **RTL-SDR Blog V4** and **SDR++**. USB software-defined radio and free software for seeing RF on a laptop.
-  [rtl-sdr.com/v4](https://www.rtl-sdr.com/v4/) · [sdrpp.org](https://www.sdrpp.org/)
+  [rtl-sdr.com/v4](https://www.rtl-sdr.com/v4/) · [quick-start guide](https://www.rtl-sdr.com/qsg) · [sdrpp.org](https://www.sdrpp.org/)
+- **toroids.info**. Toroid calculator and core data, for winding inductors (Side quest 17). [toroids.info](https://toroids.info/)
+- **Kits and Parts**. Toroid cores, crystals and small parts for hams. [kitsandparts.com](https://kitsandparts.com/)

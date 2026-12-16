@@ -158,11 +158,11 @@ If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, 
 
 ## References
 
-* **AoE3** Chapter 7 (Oscillators and Timers): relaxation oscillators and the Schmitt-trigger oscillator.
+* [**AoE3**](../bibliography.md#aoe3) Chapter 7 (Oscillators and Timers): relaxation oscillators and the Schmitt-trigger oscillator.
   Chapter 10 (Digital Logic) and Chapter 12 (Logic Interfacing): CMOS, Schmitt inputs, unused inputs, driving LEDs.
-* TI CD40106B datasheet: https://www.ti.com/lit/ds/symlink/cd40106b.pdf
-* SparkFun: Integrated circuits (pin numbering, DIP packages): https://learn.sparkfun.com/tutorials/integrated-circuits
-* SparkFun: Logic levels: https://learn.sparkfun.com/tutorials/logic-levels
-* All About Circuits: CMOS gate circuitry: https://www.allaboutcircuits.com/textbook/digital/chpt-3/cmos-gate-circuitry/
-* YouTube: Ben Eater (clear explanations of logic and clocks): https://www.youtube.com/@BenEater
+* [TI CD40106B datasheet](../bibliography.md#cd40106b): https://www.ti.com/lit/ds/symlink/cd40106b.pdf
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Integrated circuits (pin numbering, DIP packages): https://learn.sparkfun.com/tutorials/integrated-circuits
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Logic levels: https://learn.sparkfun.com/tutorials/logic-levels
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): CMOS gate circuitry: https://www.allaboutcircuits.com/textbook/digital/chpt-3/cmos-gate-circuitry/
+* YouTube: [Ben Eater](../bibliography.md#ben-eater) (clear explanations of logic and clocks): https://www.youtube.com/@BenEater
 * YouTube: Schmitt trigger oscillator: https://www.youtube.com/results?search_query=schmitt+trigger+inverter+oscillator+40106

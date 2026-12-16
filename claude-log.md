@@ -269,3 +269,36 @@ No files changed apart from this log.
 ### Response
 - Committed and pushed the concepts, quiz, bibliography and place-remembering changes to origin/main, then checked
   the live site once the deploy finished.
+
+## 2026-12-15 — What LAoE means
+
+### Prompt
+> In https://payne.github.io/Kopski2027/#quest1 what does LAoE refer to?
+
+### Response
+- LAoE = *Learning the Art of Electronics: A Hands-On Lab Course* (Thomas C. Hayes with Paul Horowitz, Cambridge
+  University Press, 2016), the lab companion to *The Art of Electronics* (AoE3). Side quest 1 points to its Chapter 1
+  (DC circuits). Full entry in `bibliography.md`; the quest page itself doesn't spell out the abbreviation.
+- Files changed: `claude-log.md`
+
+## 2026-12-15 — Link quest references to the bibliography
+
+### Prompt
+> yes, link LAoE and AoE3 to the bibliography.  Same for the other references.
+
+### Response
+- `index.html`: every bibliography entry now has an anchor named after its bold short name (`bibliography.md#laoe`,
+  `#aoe3`, `#lm386` …), so `#biblio/laoe` scrolls to that entry and briefly highlights it.
+- Each side quest's **References** list, and "The core references" in `beginner_side_quests.md`, now links its
+  source names (AoE3, LAoE, AoE 2nd ed., ARRL Handbook, EMRFD, datasheets, SparkFun, All About Circuits, W2AEW,
+  ZL2CTM, Kopski Part 1, …) to their bibliography entries. The external URLs are kept.
+- `bibliography.md`: added sources the quests cited but the bibliography lacked: ARRL band plan, QRP ARCI,
+  SolderSmoke, Bourns 3362, Adafruit *Multimeters*, Afrotechmods, EEVblog, GreatScott!, Ben Eater, Ham Radio Crash
+  Course, RTL-SDR quick-start guide, toroids.info, Kits and Parts.
+- Checked locally: every link resolves to an entry; clicking LAoE on quest 1 opens and highlights the entry.
+- Files changed: `index.html`, `bibliography.md`, `beginner_side_quests.md`, `beginner_side_quest_1`–`17/README.md`,
+  `claude-log.md`. Not committed.
+
+### Open items
+- Generic YouTube search links have no bibliography entry and are left unlinked.
+- *AoE3* / *LAoE* in `concepts.md` "Learn more" lines are not linked yet.

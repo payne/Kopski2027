@@ -151,13 +151,13 @@ receiver. You'll also learn the practical side of RF: short leads, bypassing, an
 
 ## References
 
-* NXP SA602A datasheet (Rev. 3): https://www.eg.bucknell.edu/~dkelley/eceg497/Datasheet_SA602A.pdf
-* G3OOU, "Direct conversion receiver / product detector" (NE602 design notes, including layout advice): https://qsl.net/g3oou/dcreceiver.html
-* NIST WWV (broadcast format, what the ticks and tones mean): https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv
-* TI LM386 datasheet: https://www.ti.com/lit/ds/symlink/lm386.pdf
-* **AoE3** Chapter 1 (the AM radio example); **AoE 2nd ed.** Chapter 13 (receivers and mixers).
-* **Experimental Methods in RF Design** (ARRL): direct-conversion receivers: https://www.arrl.org/shop/Experimental-Methods-in-RF-Design/
-* **ARRL Handbook**, receivers chapter: https://www.arrl.org/arrl-handbook-reference
-* SolderSmoke blog (homebrew radio, many SA602 projects): https://soldersmoke.blogspot.com/
-* YouTube: Charlie Morris ZL2CTM: https://www.youtube.com/@CharlieMorrisZL2CTM
+* [NXP SA602A datasheet](../bibliography.md#sa602a) (Rev. 3): https://www.eg.bucknell.edu/~dkelley/eceg497/Datasheet_SA602A.pdf
+* [G3OOU](../bibliography.md#g3oou), "Direct conversion receiver / product detector" (NE602 design notes, including layout advice): https://qsl.net/g3oou/dcreceiver.html
+* [NIST WWV](../bibliography.md#nist-wwv) (broadcast format, what the ticks and tones mean): https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv
+* [TI LM386 datasheet](../bibliography.md#lm386): https://www.ti.com/lit/ds/symlink/lm386.pdf
+* [**AoE3**](../bibliography.md#aoe3) Chapter 1 (the AM radio example); [**AoE 2nd ed.**](../bibliography.md#aoe-2nd-ed) Chapter 13 (receivers and mixers).
+* [**Experimental Methods in RF Design**](../bibliography.md#experimental-methods-in-rf-design) (ARRL): direct-conversion receivers: https://www.arrl.org/shop/Experimental-Methods-in-RF-Design/
+* [**ARRL Handbook**](../bibliography.md#arrl-handbook), receivers chapter: https://www.arrl.org/arrl-handbook-reference
+* [SolderSmoke blog](../bibliography.md#soldersmoke) (homebrew radio, many SA602 projects): https://soldersmoke.blogspot.com/
+* YouTube: [Charlie Morris ZL2CTM](../bibliography.md#charlie-morris-zl2ctm): https://www.youtube.com/@CharlieMorrisZL2CTM
 * YouTube: NE602 direct-conversion receivers: https://www.youtube.com/results?search_query=ne602+direct+conversion+receiver

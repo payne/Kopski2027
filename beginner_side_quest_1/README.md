@@ -128,17 +128,17 @@ resistor would give 5 mA from 12 V?
 
 ## References
 
-* **AoE3** Chapter 1, sections on voltage, current and resistance, Ohm's law, and series and parallel resistors.
+* [**AoE3**](../bibliography.md#aoe3) Chapter 1, sections on voltage, current and resistance, Ohm's law, and series and parallel resistors.
   AoE3 Appendix L covers workbench instruments, including multimeters.
-* **LAoE** Chapter 1 (DC circuits), the first labs.
-* SparkFun: How to use a breadboard: https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard
-* SparkFun: Voltage, current, resistance and Ohm's law: https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law
-* SparkFun: How to use a multimeter: https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter
-* SparkFun: Light-emitting diodes: https://learn.sparkfun.com/tutorials/light-emitting-diodes-leds
-* SparkFun: Resistors (color code): https://learn.sparkfun.com/tutorials/resistors
-* Adafruit: Multimeters: https://learn.adafruit.com/multimeters
-* All About Circuits: How voltage, current and resistance relate: https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/voltage-current-resistance-relate/
-* All About Circuits experiment: Ohm's law: https://www.allaboutcircuits.com/textbook/experiments/chpt-2/ohms-law/
-* YouTube: Afrotechmods beginner videos: https://www.youtube.com/@Afrotechmods
+* [**LAoE**](../bibliography.md#laoe) Chapter 1 (DC circuits), the first labs.
+* [SparkFun](../bibliography.md#sparkfun-tutorials): How to use a breadboard: https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Voltage, current, resistance and Ohm's law: https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law
+* [SparkFun](../bibliography.md#sparkfun-tutorials): How to use a multimeter: https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Light-emitting diodes: https://learn.sparkfun.com/tutorials/light-emitting-diodes-leds
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Resistors (color code): https://learn.sparkfun.com/tutorials/resistors
+* [Adafruit](../bibliography.md#adafruit): Multimeters: https://learn.adafruit.com/multimeters
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): How voltage, current and resistance relate: https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/voltage-current-resistance-relate/
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook) experiment: Ohm's law: https://www.allaboutcircuits.com/textbook/experiments/chpt-2/ohms-law/
+* YouTube: [Afrotechmods](../bibliography.md#afrotechmods) beginner videos: https://www.youtube.com/@Afrotechmods
   (search: https://www.youtube.com/results?search_query=afrotechmods+ohms+law)
-* YouTube: EEVblog multimeter tutorial: https://www.youtube.com/results?search_query=eevblog+how+to+use+a+multimeter
+* YouTube: [EEVblog](../bibliography.md#eevblog) multimeter tutorial: https://www.youtube.com/results?search_query=eevblog+how+to+use+a+multimeter

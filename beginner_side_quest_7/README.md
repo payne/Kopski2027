@@ -136,11 +136,11 @@ If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, 
 
 ## References
 
-* **AoE3** Chapter 2 (transistor switches; reverse base–emitter breakdown) and Chapter 7 (Oscillators and Timers:
+* [**AoE3**](../bibliography.md#aoe3) Chapter 2 (transistor switches; reverse base–emitter breakdown) and Chapter 7 (Oscillators and Timers:
   relaxation oscillators).
-* **LAoE** Chapters 4 and 5 (Transistors I and II).
-* All About Circuits: Oscillator circuits: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-9/oscillator-circuits/
-* SparkFun: Transistors (has an astable example in the applications section): https://learn.sparkfun.com/tutorials/transistors
-* YouTube: Afrotechmods / GreatScott! astable multivibrator:
+* [**LAoE**](../bibliography.md#laoe) Chapters 4 and 5 (Transistors I and II).
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Oscillator circuits: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-9/oscillator-circuits/
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Transistors (has an astable example in the applications section): https://learn.sparkfun.com/tutorials/transistors
+* YouTube: [Afrotechmods](../bibliography.md#afrotechmods) / GreatScott! astable multivibrator:
   https://www.youtube.com/results?search_query=astable+multivibrator+two+transistors+explained
-* YouTube: W2AEW on positive feedback and oscillators: https://www.youtube.com/results?search_query=w2aew+oscillator+basics
+* YouTube: [W2AEW](../bibliography.md#w2aew) on positive feedback and oscillators: https://www.youtube.com/results?search_query=w2aew+oscillator+basics

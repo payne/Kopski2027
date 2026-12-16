@@ -138,10 +138,10 @@ If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, 
 
 ## References
 
-* **AoE3** Chapter 1: voltage dividers and Thévenin's equivalent circuit (one of the most important ideas in the book).
-* **LAoE** Chapter 1 (DC circuits): the voltage divider and "input and output impedance" labs.
-* SparkFun: Voltage dividers: https://learn.sparkfun.com/tutorials/voltage-dividers
-* All About Circuits: Voltage divider circuits: https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/voltage-divider-circuits/
-* Bourns 3362 trimmer datasheet: search "Bourns 3362" at https://www.bourns.com/
-* YouTube: W2AEW on Thévenin and loading: https://www.youtube.com/results?search_query=w2aew+thevenin
-* YouTube: Afrotechmods potentiometers: https://www.youtube.com/results?search_query=afrotechmods+potentiometer
+* [**AoE3**](../bibliography.md#aoe3) Chapter 1: voltage dividers and Thévenin's equivalent circuit (one of the most important ideas in the book).
+* [**LAoE**](../bibliography.md#laoe) Chapter 1 (DC circuits): the voltage divider and "input and output impedance" labs.
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Voltage dividers: https://learn.sparkfun.com/tutorials/voltage-dividers
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Voltage divider circuits: https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/voltage-divider-circuits/
+* [Bourns 3362 trimmer datasheet](../bibliography.md#bourns-3362): search "Bourns 3362" at https://www.bourns.com/
+* YouTube: [W2AEW](../bibliography.md#w2aew) on Thévenin and loading: https://www.youtube.com/results?search_query=w2aew+thevenin
+* YouTube: [Afrotechmods](../bibliography.md#afrotechmods) potentiometers: https://www.youtube.com/results?search_query=afrotechmods+potentiometer

@@ -141,19 +141,19 @@ layout doesn't match its netlist. The shared code is in `tools/sqlib.py` (breadb
 
 ## The core references (used in every quest)
 
-* **AoE3**: Horowitz and Hill, *The Art of Electronics*, 3rd ed. (2015). https://artofelectronics.net/
+* [**AoE3**](bibliography.md#aoe3): Horowitz and Hill, *The Art of Electronics*, 3rd ed. (2015). https://artofelectronics.net/
   Chapter 1 (Foundations), 2 (Bipolar Transistors), 7 (Oscillators and Timers), 9 (Voltage Regulation),
   10 and 12 (Digital Logic, Logic Interfacing).
-* **LAoE**: Hayes and Horowitz, *Learning the Art of Electronics: A Hands-On Lab Course* (2016).
+* [**LAoE**](bibliography.md#laoe): Hayes and Horowitz, *Learning the Art of Electronics: A Hands-On Lab Course* (2016).
   https://learningtheartofelectronics.com/ This is the lab-book companion to AoE and is written for beginners.
   Its first five chapters (DC circuits, RC circuits, diodes, transistors I and II) match quests 1–10.
-* **All About Circuits** free textbook (Kuphaldt, *Lessons in Electric Circuits*): https://www.allaboutcircuits.com/textbook/
-* **SparkFun tutorials**: https://learn.sparkfun.com/tutorials (beginner-friendly)
-* **ARRL Handbook** and **Experimental Methods in RF Design** (EMRFD, Hayward, Campbell and Larkin):
+* [**All About Circuits** free textbook](bibliography.md#all-about-circuits-textbook) (Kuphaldt, *Lessons in Electric Circuits*): https://www.allaboutcircuits.com/textbook/
+* [**SparkFun tutorials**](bibliography.md#sparkfun-tutorials): https://learn.sparkfun.com/tutorials (beginner-friendly)
+* [**ARRL Handbook**](bibliography.md#arrl-handbook) and [**Experimental Methods in RF Design**](bibliography.md#experimental-methods-in-rf-design) (EMRFD, Hayward, Campbell and Larkin):
   https://www.arrl.org/arrl-handbook-reference, https://www.arrl.org/shop/Experimental-Methods-in-RF-Design/
-* YouTube: Alan Wolke W2AEW (https://www.youtube.com/@w2aew), EEVblog (https://www.youtube.com/@EEVblog),
-  Afrotechmods (https://www.youtube.com/@Afrotechmods), GreatScott! (https://www.youtube.com/@greatscottlab),
-  Charlie Morris ZL2CTM (https://www.youtube.com/@CharlieMorrisZL2CTM)
+* YouTube: Alan Wolke [W2AEW](bibliography.md#w2aew) (https://www.youtube.com/@w2aew), [EEVblog](bibliography.md#eevblog) (https://www.youtube.com/@EEVblog),
+  [Afrotechmods](bibliography.md#afrotechmods) (https://www.youtube.com/@Afrotechmods), [GreatScott!](bibliography.md#greatscott) (https://www.youtube.com/@greatscottlab),
+  [Charlie Morris ZL2CTM](bibliography.md#charlie-morris-zl2ctm) (https://www.youtube.com/@CharlieMorrisZL2CTM)
 
 Links were checked on 2026-12-12. YouTube links are channel pages or YouTube searches, which last longer than
 links to single videos.

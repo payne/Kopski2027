@@ -147,15 +147,15 @@ that moment. That's a swept superheterodyne spectrum analyzer. Kopski's design d
 
 ## References
 
-* NXP SA602A datasheet (Rev. 3, 2014; pinout, 1.5 kΩ input/output, ≥200 mV p-p external LO):
+* [NXP SA602A datasheet](../bibliography.md#sa602a) (Rev. 3, 2014; pinout, 1.5 kΩ input/output, ≥200 mV p-p external LO):
   https://www.eg.bucknell.edu/~dkelley/eceg497/Datasheet_SA602A.pdf
   (NXP lists the part as no longer manufactured, so the copy on nxp.com may not be available.)
-* **AoE3** Chapter 1 ("putting it all together": the AM radio example and frequency translation); **AoE 2nd edition**
+* [**AoE3**](../bibliography.md#aoe3) Chapter 1 ("putting it all together": the AM radio example and frequency translation); [**AoE 2nd edition**](../bibliography.md#aoe-2nd-ed)
   Chapter 13 (high-frequency techniques: modulation, mixers and receivers).
-* **ARRL Handbook**, mixers chapter: https://www.arrl.org/arrl-handbook-reference
-* **Experimental Methods in RF Design** (ARRL), chapters on mixers and receivers: https://www.arrl.org/shop/Experimental-Methods-in-RF-Design/
-* All About Circuits: Mixed-frequency AC signals: https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/mixed-frequency-ac-signals/
-* YouTube: W2AEW, mixers and the NE602/SA612: https://www.youtube.com/results?search_query=w2aew+mixer+sa612
-* YouTube: W2AEW, how a spectrum analyzer works: https://www.youtube.com/results?search_query=w2aew+spectrum+analyzer+basics
-* YouTube: Charlie Morris ZL2CTM (SA612 receivers and experiments): https://www.youtube.com/@CharlieMorrisZL2CTM
-* Kopski Part 1 (RF module): `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`
+* [**ARRL Handbook**](../bibliography.md#arrl-handbook), mixers chapter: https://www.arrl.org/arrl-handbook-reference
+* [**Experimental Methods in RF Design**](../bibliography.md#experimental-methods-in-rf-design) (ARRL), chapters on mixers and receivers: https://www.arrl.org/shop/Experimental-Methods-in-RF-Design/
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Mixed-frequency AC signals: https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/mixed-frequency-ac-signals/
+* YouTube: [W2AEW](../bibliography.md#w2aew), mixers and the NE602/SA612: https://www.youtube.com/results?search_query=w2aew+mixer+sa612
+* YouTube: [W2AEW](../bibliography.md#w2aew), how a spectrum analyzer works: https://www.youtube.com/results?search_query=w2aew+spectrum+analyzer+basics
+* YouTube: [Charlie Morris ZL2CTM](../bibliography.md#charlie-morris-zl2ctm) (SA612 receivers and experiments): https://www.youtube.com/@CharlieMorrisZL2CTM
+* [Kopski Part 1](../bibliography.md#kopski-part-1) (RF module): `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`

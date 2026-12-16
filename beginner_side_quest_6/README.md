@@ -151,13 +151,13 @@ If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, 
 
 ## References
 
-* **AoE3** Chapter 2 (Bipolar Transistors): the transistor switch, the "transistor man" model, Darlington connection,
+* [**AoE3**](../bibliography.md#aoe3) Chapter 2 (Bipolar Transistors): the transistor switch, the "transistor man" model, Darlington connection,
   and AoE's rule that a good design doesn't depend on β.
-* **LAoE** Chapter 4 (Transistors I).
-* 2N3904 datasheet (onsemi): https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf
-* 2N3906 datasheet (onsemi): https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf
-* SparkFun: Transistors: https://learn.sparkfun.com/tutorials/transistors
-* All About Circuits experiment: Transistor as a switch: https://www.allaboutcircuits.com/textbook/experiments/chpt-5/transistor-as-a-switch/
-* All About Circuits: Active-mode operation (BJT): https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/active-mode-operation-bjt/
-* YouTube: W2AEW transistor switch: https://www.youtube.com/results?search_query=w2aew+transistor+switch
-* YouTube: GreatScott! transistors: https://www.youtube.com/results?search_query=greatscott+electronic+basics+transistor
+* [**LAoE**](../bibliography.md#laoe) Chapter 4 (Transistors I).
+* [2N3904 datasheet](../bibliography.md#2n3904) (onsemi): https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf
+* [2N3906 datasheet](../bibliography.md#2n3906) (onsemi): https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Transistors: https://learn.sparkfun.com/tutorials/transistors
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook) experiment: Transistor as a switch: https://www.allaboutcircuits.com/textbook/experiments/chpt-5/transistor-as-a-switch/
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Active-mode operation (BJT): https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/active-mode-operation-bjt/
+* YouTube: [W2AEW](../bibliography.md#w2aew) transistor switch: https://www.youtube.com/results?search_query=w2aew+transistor+switch
+* YouTube: [GreatScott!](../bibliography.md#greatscott) transistors: https://www.youtube.com/results?search_query=greatscott+electronic+basics+transistor

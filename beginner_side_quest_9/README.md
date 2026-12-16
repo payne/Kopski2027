@@ -147,11 +147,11 @@ If the link doesn't open, go to https://www.falstad.com/circuit/circuitjs.html, 
 
 ## References
 
-* **AoE3** Chapter 2 (Bipolar Transistors): the common-emitter amplifier, biasing, emitter degeneration, the Ebers–Moll
+* [**AoE3**](../bibliography.md#aoe3) Chapter 2 (Bipolar Transistors): the common-emitter amplifier, biasing, emitter degeneration, the Ebers–Moll
   model and r_e. This is the heart of the chapter.
-* **LAoE** Chapters 4 and 5 (Transistors I and II).
-* All About Circuits: Common-emitter amplifier: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/common-emitter-amplifier/
-* All About Circuits: Biasing calculations: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/biasing-calculations/
-* 2N3904 datasheet: https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf
-* YouTube: W2AEW transistor biasing: https://www.youtube.com/results?search_query=w2aew+transistor+biasing
-* YouTube: W2AEW common-emitter amplifier: https://www.youtube.com/results?search_query=w2aew+common+emitter+amplifier
+* [**LAoE**](../bibliography.md#laoe) Chapters 4 and 5 (Transistors I and II).
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Common-emitter amplifier: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/common-emitter-amplifier/
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Biasing calculations: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/biasing-calculations/
+* [2N3904 datasheet](../bibliography.md#2n3904): https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf
+* YouTube: [W2AEW](../bibliography.md#w2aew) transistor biasing: https://www.youtube.com/results?search_query=w2aew+transistor+biasing
+* YouTube: [W2AEW](../bibliography.md#w2aew) common-emitter amplifier: https://www.youtube.com/results?search_query=w2aew+common+emitter+amplifier

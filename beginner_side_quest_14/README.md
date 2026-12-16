@@ -84,11 +84,11 @@ against the NIST atomic-clock station WWV.
 
 ## References
 
-* **AoE3** Chapter 7: crystal oscillators and packaged oscillators (their stability in ppm).
-* NIST, Radio station WWV: https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv
-* All About Circuits: Mixed-frequency AC signals (why square waves contain harmonics): https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/mixed-frequency-ac-signals/
-* **ARRL Handbook**, test equipment chapter (frequency markers and calibrators): https://www.arrl.org/arrl-handbook-reference
-* RTL-SDR quick-start guide (ppm correction): https://www.rtl-sdr.com/qsg
-* YouTube: W2AEW harmonics of a square wave on a spectrum analyzer: https://www.youtube.com/results?search_query=w2aew+square+wave+harmonics+spectrum
+* [**AoE3**](../bibliography.md#aoe3) Chapter 7: crystal oscillators and packaged oscillators (their stability in ppm).
+* [NIST, Radio station WWV](../bibliography.md#nist-wwv): https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Mixed-frequency AC signals (why square waves contain harmonics): https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/mixed-frequency-ac-signals/
+* [**ARRL Handbook**](../bibliography.md#arrl-handbook), test equipment chapter (frequency markers and calibrators): https://www.arrl.org/arrl-handbook-reference
+* [RTL-SDR quick-start guide](../bibliography.md#rtl-sdr-blog-v4) (ppm correction): https://www.rtl-sdr.com/qsg
+* YouTube: [W2AEW](../bibliography.md#w2aew) harmonics of a square wave on a spectrum analyzer: https://www.youtube.com/results?search_query=w2aew+square+wave+harmonics+spectrum
 * YouTube: receiving WWV: https://www.youtube.com/results?search_query=receive+wwv+10+mhz+sdr
-* Kopski Part 1 (comb generator): `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`
+* [Kopski Part 1](../bibliography.md#kopski-part-1) (comb generator): `Part1_Page29_Kopski_Spectrum_Analyzer_EN-1996-09.pdf`

@@ -82,14 +82,14 @@ Plot V_diode against I with a logarithmic I axis (any spreadsheet can do this). 
 
 ## References
 
-* **AoE3** Chapter 1: diodes and diode circuits (rectification, diode clamps, the diode as a one-way valve).
+* [**AoE3**](../bibliography.md#aoe3) Chapter 1: diodes and diode circuits (rectification, diode clamps, the diode as a one-way valve).
   Chapter 2 covers the Ebers–Moll equation and the "60 mV per decade" rule.
-* **LAoE** Chapter 3 (Diode circuits).
-* SparkFun: Diodes: https://learn.sparkfun.com/tutorials/diodes
-* SparkFun: Polarity: https://learn.sparkfun.com/tutorials/polarity
-* All About Circuits: Introduction to diodes and rectifiers: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/introduction-to-diodes-and-rectifiers/
-* All About Circuits: Meter check of a diode: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/meter-check-of-a-diode/
-* All About Circuits: Diode ratings: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/diode-ratings/
-* 1N914/1N4148 datasheet (onsemi): https://www.onsemi.com/pdf/datasheet/1n914-d.pdf
-* YouTube: W2AEW diode basics: https://www.youtube.com/results?search_query=w2aew+diode+basics
-* YouTube: Afrotechmods diodes: https://www.youtube.com/results?search_query=afrotechmods+diodes
+* [**LAoE**](../bibliography.md#laoe) Chapter 3 (Diode circuits).
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Diodes: https://learn.sparkfun.com/tutorials/diodes
+* [SparkFun](../bibliography.md#sparkfun-tutorials): Polarity: https://learn.sparkfun.com/tutorials/polarity
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Introduction to diodes and rectifiers: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/introduction-to-diodes-and-rectifiers/
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Meter check of a diode: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/meter-check-of-a-diode/
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Diode ratings: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/diode-ratings/
+* [1N914/1N4148 datasheet](../bibliography.md#1n4148) (onsemi): https://www.onsemi.com/pdf/datasheet/1n914-d.pdf
+* YouTube: [W2AEW](../bibliography.md#w2aew) diode basics: https://www.youtube.com/results?search_query=w2aew+diode+basics
+* YouTube: [Afrotechmods](../bibliography.md#afrotechmods) diodes: https://www.youtube.com/results?search_query=afrotechmods+diodes

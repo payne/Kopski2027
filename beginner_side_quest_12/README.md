@@ -101,11 +101,11 @@ the FCC's Part 15 limits for unlicensed low-power devices. Don't add a long ante
 
 ## References
 
-* **AoE3** Chapter 10 (Digital Logic: CMOS inverters), Chapter 7 (Oscillators: RC and logic-gate oscillators),
+* [**AoE3**](../bibliography.md#aoe3) Chapter 10 (Digital Logic: CMOS inverters), Chapter 7 (Oscillators: RC and logic-gate oscillators),
   Chapter 1 (the "AM radio" example and what a carrier is).
-* TI CD4069UB datasheet (including linear operation): https://www.ti.com/lit/ds/symlink/cd4069ub.pdf
-* All About Circuits: CMOS gate circuitry: https://www.allaboutcircuits.com/textbook/digital/chpt-3/cmos-gate-circuitry/
-* All About Circuits: Mixed-frequency AC signals (harmonics): https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/mixed-frequency-ac-signals/
-* **ARRL Handbook**, modulation chapter: https://www.arrl.org/arrl-handbook-reference
-* YouTube: W2AEW on amplitude modulation: https://www.youtube.com/results?search_query=w2aew+amplitude+modulation
+* [TI CD4069UB datasheet](../bibliography.md#cd4069ub) (including linear operation): https://www.ti.com/lit/ds/symlink/cd4069ub.pdf
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): CMOS gate circuitry: https://www.allaboutcircuits.com/textbook/digital/chpt-3/cmos-gate-circuitry/
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Mixed-frequency AC signals (harmonics): https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/mixed-frequency-ac-signals/
+* [**ARRL Handbook**](../bibliography.md#arrl-handbook), modulation chapter: https://www.arrl.org/arrl-handbook-reference
+* YouTube: [W2AEW](../bibliography.md#w2aew) on amplitude modulation: https://www.youtube.com/results?search_query=w2aew+amplitude+modulation
 * YouTube: CMOS inverter oscillator: https://www.youtube.com/results?search_query=cd4069+oscillator

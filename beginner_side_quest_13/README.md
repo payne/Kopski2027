@@ -140,12 +140,12 @@ is pin 2). Each end of the crystal has a 22 pF capacitor to 0 V.
 
 ## References
 
-* **AoE3** Chapter 7 (Oscillators and Timers): quartz crystals and crystal oscillators, including the CMOS Pierce oscillator.
-* TI CD4069UB datasheet: https://www.ti.com/lit/ds/symlink/cd4069ub.pdf
-* All About Circuits: Oscillator circuits: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-9/oscillator-circuits/
-* RTL-SDR Blog V4 and quick-start guide: https://www.rtl-sdr.com/v4/, https://www.rtl-sdr.com/qsg
-* SDR++: https://www.sdrpp.org/
-* **Experimental Methods in RF Design** (ARRL), oscillator chapter: https://www.arrl.org/shop/Experimental-Methods-in-RF-Design/
-* YouTube: W2AEW crystal oscillators: https://www.youtube.com/results?search_query=w2aew+crystal+oscillator
-* YouTube: W2AEW using an RTL-SDR: https://www.youtube.com/results?search_query=w2aew+rtl-sdr
-* YouTube: Ham Radio Crash Course (SDR set-up videos): https://www.youtube.com/@HamRadioCrashCourse
+* [**AoE3**](../bibliography.md#aoe3) Chapter 7 (Oscillators and Timers): quartz crystals and crystal oscillators, including the CMOS Pierce oscillator.
+* [TI CD4069UB datasheet](../bibliography.md#cd4069ub): https://www.ti.com/lit/ds/symlink/cd4069ub.pdf
+* [All About Circuits](../bibliography.md#all-about-circuits-textbook): Oscillator circuits: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-9/oscillator-circuits/
+* [RTL-SDR Blog V4](../bibliography.md#rtl-sdr-blog-v4) and quick-start guide: https://www.rtl-sdr.com/v4/, https://www.rtl-sdr.com/qsg
+* [SDR++](../bibliography.md#rtl-sdr-blog-v4): https://www.sdrpp.org/
+* [**Experimental Methods in RF Design**](../bibliography.md#experimental-methods-in-rf-design) (ARRL), oscillator chapter: https://www.arrl.org/shop/Experimental-Methods-in-RF-Design/
+* YouTube: [W2AEW](../bibliography.md#w2aew) crystal oscillators: https://www.youtube.com/results?search_query=w2aew+crystal+oscillator
+* YouTube: [W2AEW](../bibliography.md#w2aew) using an RTL-SDR: https://www.youtube.com/results?search_query=w2aew+rtl-sdr
+* YouTube: [Ham Radio Crash Course](../bibliography.md#ham-radio-crash-course) (SDR set-up videos): https://www.youtube.com/@HamRadioCrashCourse
